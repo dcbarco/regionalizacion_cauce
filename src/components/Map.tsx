@@ -200,13 +200,27 @@ export default function AppMap() {
         };
         animationRef.current = requestAnimationFrame(animate);
       });
-    } else if (!activeSedeId) {
+    } else if (activeSedeId) {
+      const sede = SEDES_DATA.find(s => s.id === activeSedeId);
+      if (sede) {
+        map.setMaxBounds(null);
+        map.flyTo({
+          center: sede.camera ? sede.camera.center : sede.coordinates,
+          zoom: sede.camera ? sede.camera.zoom : 9.5,
+          pitch: sede.camera ? sede.camera.pitch : GLOBAL_PITCH,
+          bearing: sede.camera ? sede.camera.bearing : GLOBAL_BEARING,
+          padding: { left: isSidebarOpen ? 320 : 0, right: 0, top: 0, bottom: 0 },
+          duration: 1500,
+          essential: true,
+        });
+      }
+    } else {
       map.setMaxBounds(null);
       flyToGlobal();
     }
 
     return stopRotation;
-  }, [activeMunicipality, activeSedeId, stopRotation, flyToGlobal]);
+  }, [activeMunicipality, activeSedeId, stopRotation, flyToGlobal, isSidebarOpen]);
 
   const prevActiveMunicipalityRef = useRef(activeMunicipality);
 
@@ -310,15 +324,6 @@ export default function AppMap() {
         initialViewState={initialViewState}
         mapStyle={mapStyle}
         onDragStart={stopRotation}
-        onMoveEnd={(evt) => {
-          const info = {
-            center: [Number(evt.viewState.longitude.toFixed(5)), Number(evt.viewState.latitude.toFixed(5))],
-            zoom: Number(evt.viewState.zoom.toFixed(2)),
-            pitch: Number(evt.viewState.pitch.toFixed(1)),
-            bearing: Number(evt.viewState.bearing.toFixed(1)),
-          };
-          console.log('🎥 CAMERA_POSITION:', JSON.stringify(info, null, 2));
-        }}
         terrain={{ source: 'terrain-source', exaggeration: 1.5 }}
         onClick={(e) => {
           if (isLocal) {
@@ -367,19 +372,6 @@ export default function AppMap() {
               isLight={isLight}
               onToggle={(willBeActive: boolean) => {
                 setActiveSedeId(willBeActive ? sede.id : null);
-                if (willBeActive && mapRef.current) {
-                  mapRef.current.getMap().flyTo({
-                    center: sede.coordinates,
-                    zoom: 9.5,
-                    pitch: GLOBAL_PITCH,
-                    bearing: GLOBAL_BEARING,
-                    duration: 1500,
-                    essential: true,
-                  });
-                }
-                if (!willBeActive) {
-                  flyToGlobal();
-                }
               }}
             />
           );

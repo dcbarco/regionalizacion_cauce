@@ -155,8 +155,6 @@ export const rawCsvData = `,ESTRATEGIA,FACULTAD,SNIES,PROGRAMA,I.E. ,2023-1,2023
 ,U EN TU PUEBLO,IA E INGENIERIAS,116503,T.P. en Programación para Dispositivos Móviles,IE MANZANARES,0,0,0,0,34,0,34,CALDAS ,Manzanares,ORIENTE
 ,U EN TU PUEBLO,AGROPECUARIAS,104643,T.P. en Saneamiento Ambiental,IE Ramón Marin ,0,0,0,0,36,0,36,CALDAS ,Marmato,OCCIDENTE
 ,U EN TU PUEBLO,AGROPECUARIAS,104643,T.P. en Saneamiento Ambiental,IE Normal Ntra Sra de la Candelaria,0,0,0,0,25,0,25,CALDAS ,Marquetalia,ORIENTE
-,U EN TU PUEBLO,AGROPECUARIAS,104643,T.P. en Saneamiento Ambiental,IE INAYÁ,0,0,0,0,0,31,31,VAUPÉS,MITÚ,PAÍS
-,U EN TU PUEBLO,ARTES,116478,"T.P. en Expresión Artística, Corporal y Vocal para la Escena",IE INAYÁ,0,0,0,0,0,19,19,VAUPÉS,MITÚ,PAÍS
 ,U EN TU PUEBLO,AGROPECUARIAS,54797,T.P. en en Formulación e Implementación de Proyectos Agropecuarios,IE Nuestra Sra del Rosario,0,0,0,0,25,0,25,CALDAS ,Neira,CENTRO SUR
 ,U EN TU PUEBLO,EXACTAS,116496,T.P. en Sistemas de Energias Renovables,IE Gerardo Maria Mayela,0,0,0,0,41,0,41,CALDAS ,Norcasia,ORIENTE
 ,U EN TU PUEBLO,IA E INGENIERIAS,116602,T.P. en Programación Web,IE Marco Fidel Suárez,0,0,0,0,30,0,30,CALDAS ,Pacora,NORTE
