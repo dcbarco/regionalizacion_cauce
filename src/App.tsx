@@ -31,30 +31,30 @@ function AppContent() {
       setActiveSedeId(null);
       setVideoModalOpen(false);
       setSidebarOpen(true);
+      // Dispatch custom event so the Map component can fly back to global view
+      // even if the app state was already at default (e.g. user just panned away)
+      window.dispatchEvent(new CustomEvent('app:inactivity-reset'));
     };
 
     const resetTimer = () => {
       clearTimeout(timeoutId);
-      timeoutId = setTimeout(resetApp, 120000); // 2 minutes of inactivity
+      timeoutId = setTimeout(resetApp, 20000); // 20 seconds of inactivity
     };
 
     // Initialize timer
     resetTimer();
 
-    // Attach global event listeners
-    window.addEventListener('mousemove', resetTimer);
+    // Only real interactions reset the timer — NOT mousemove/wheel,
+    // so simply dragging or zooming the map does not count as activity.
     window.addEventListener('mousedown', resetTimer);
     window.addEventListener('keydown', resetTimer);
     window.addEventListener('touchstart', resetTimer);
-    window.addEventListener('wheel', resetTimer);
 
     return () => {
       clearTimeout(timeoutId);
-      window.removeEventListener('mousemove', resetTimer);
       window.removeEventListener('mousedown', resetTimer);
       window.removeEventListener('keydown', resetTimer);
       window.removeEventListener('touchstart', resetTimer);
-      window.removeEventListener('wheel', resetTimer);
     };
   }, [
     setActiveMunicipality,

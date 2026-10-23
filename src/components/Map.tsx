@@ -55,8 +55,6 @@ export default function AppMap() {
   const [waterOpacity, setWaterOpacity] = useState(0);
   const [isPulsingWater, setIsPulsingWater] = useState(true);
 
-
-
   // Performance: Cache water layer IDs to avoid iterating all layers every frame
   const waterFillLayerIds = useRef<string[]>([]);
   const waterLineLayerIds = useRef<string[]>([]);
@@ -163,6 +161,20 @@ export default function AppMap() {
     }
   }, []);
 
+  // Listen for the global inactivity-reset event from App.tsx so the map
+  // always returns to the default Caldas overview — even when the user only
+  // panned/zoomed without selecting anything (state was already null).
+  useEffect(() => {
+    const handleInactivityReset = () => {
+      stopRotation();
+      flyToGlobal();
+    };
+    window.addEventListener('app:inactivity-reset', handleInactivityReset);
+    return () => {
+      window.removeEventListener('app:inactivity-reset', handleInactivityReset);
+    };
+  }, [stopRotation, flyToGlobal]);
+
   // ---------- SAFE CAMERA LOGIC ----------
   useEffect(() => {
     const map = mapRef.current?.getMap();
@@ -222,22 +234,26 @@ export default function AppMap() {
     return stopRotation;
   }, [activeMunicipality, activeSedeId, stopRotation, flyToGlobal, isSidebarOpen]);
 
+  const prevActiveSedeIdRef = useRef(activeSedeId);
   const prevActiveMunicipalityRef = useRef(activeMunicipality);
 
-  // Sidebar padding
+  // Sidebar padding adjustment
   useEffect(() => {
     const map = mapRef.current?.getMap();
     if (!map) return;
 
-    // Solo animar el padding si NO estamos cambiando de municipio simultáneamente
-    if (prevActiveMunicipalityRef.current === activeMunicipality) {
+    const sedeChanged = prevActiveSedeIdRef.current !== activeSedeId;
+    const mpioChanged = prevActiveMunicipalityRef.current !== activeMunicipality;
+
+    if (!sedeChanged && !mpioChanged) {
       map.easeTo({
         padding: { left: isSidebarOpen ? 320 : 0, right: 0, top: 0, bottom: 0 },
         duration: 500,
       });
     }
+    prevActiveSedeIdRef.current = activeSedeId;
     prevActiveMunicipalityRef.current = activeMunicipality;
-  }, [isSidebarOpen, activeMunicipality]);
+  }, [isSidebarOpen, activeSedeId, activeMunicipality]);
 
   useEffect(() => {
     const map = mapRef.current?.getMap();
@@ -333,6 +349,7 @@ export default function AppMap() {
           setActiveInstitutionId(null);
           if (!e.defaultPrevented && activeSedeId) {
             setActiveSedeId(null);
+            setSidebarOpen(true);
             flyToGlobal();
           }
         }}
@@ -372,6 +389,7 @@ export default function AppMap() {
               isLight={isLight}
               onToggle={(willBeActive: boolean) => {
                 setActiveSedeId(willBeActive ? sede.id : null);
+                setSidebarOpen(!willBeActive);
               }}
             />
           );
@@ -573,12 +591,28 @@ interface SedeDetailPanelProps {
 }
 
 function SedeDetailPanel({ sede, isLight }: SedeDetailPanelProps) {
+  const { setActiveSedeId, setSidebarOpen } = useAppStore();
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
     <>
       <div className="absolute top-8 right-8 z-[100] w-[400px] pointer-events-none">
         <div className="glass neon-border border-2 p-8 rounded-2xl animate-in slide-in-from-right-4 fade-in duration-500 shadow-2xl relative overflow-hidden pointer-events-auto">
+          <button
+            onClick={() => {
+              setActiveSedeId(null);
+              setSidebarOpen(true);
+            }}
+            className="absolute top-6 right-6 z-20 p-2 rounded-full glass border transition-all hover:scale-110 active:scale-95 shadow-lg cursor-pointer"
+            style={{
+              color: isLight ? '#1a1a2e' : '#fff',
+              borderColor: isLight ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.2)',
+            }}
+            title="Cerrar detalles de sede"
+          >
+            <X className="w-5 h-5" />
+          </button>
+
           <div className="absolute top-0 right-0 w-32 h-32 blur-3xl rounded-full" style={{ background: isLight ? 'rgba(234,88,12,0.1)' : 'rgba(34,211,238,0.2)' }} />
           <div className="absolute bottom-0 left-0 w-32 h-32 blur-3xl rounded-full" style={{ background: isLight ? 'rgba(139,92,246,0.1)' : 'rgba(168,85,247,0.2)' }} />
 

@@ -68,11 +68,12 @@ export default function Sidebar() {
                       onClick={() => {
                         if (isActive) {
                           setActiveSedeId(null);
+                          setSidebarOpen(true);
                         } else {
                           setActiveSedeId(sede.id);
                           setActiveMunicipality(null);
+                          setSidebarOpen(false);
                         }
-                        setSidebarOpen(false);
                       }}
                       className={cn(
                         "py-1.5 px-2.5 rounded-lg text-left transition-all duration-200 flex flex-col justify-between border cursor-pointer",
