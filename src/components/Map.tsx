@@ -8,7 +8,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { SEDES_DATA } from '../data/sedesData';
 import { getMpioCoordinates, getMpioCameraConfig } from '../data/coordinates';
 import caldasBoundary from '../data/caldasBoundary.json';
-import type { Map as MaplibreMap, FlyToOptions } from 'maplibre-gl';
+import type { Map as MaplibreMap, FlyToOptions, LngLatBoundsLike } from 'maplibre-gl';
 
 const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN;
 
@@ -94,22 +94,6 @@ export default function AppMap() {
     bearing: GLOBAL_BEARING,
   }), []);
 
-  // Set maxBounds imperatively so it can be properly cleared for global resets
-  useEffect(() => {
-    const map = mapRef.current?.getMap();
-    if (!map) return;
-    if (activeMunicipality) {
-      const camConfig = getMpioCameraConfig(activeMunicipality.name);
-      const [lng, lat] = camConfig.center;
-      map.setMaxBounds([
-        [lng - 0.15, lat - 0.15],
-        [lng + 0.15, lat + 0.15],
-      ]);
-    } else {
-      map.setMaxBounds(null);
-    }
-  }, [activeMunicipality]);
-
   const updateWaterLayers = useCallback((overrideOpacity?: number) => {
     const map = mapRef.current?.getMap();
     if (!map || !map.isStyleLoaded()) return;
@@ -143,24 +127,37 @@ export default function AppMap() {
   isSidebarOpenRef.current = isSidebarOpen;
   const isFlying = useRef(false);
   const pendingRotation = useRef<(() => void) | null>(null);
+  const pendingBounds = useRef<(() => void) | null>(null);
 
   const getPadding = useCallback(
     () => ({ left: isSidebarOpenRef.current ? 320 : 0, right: 0, top: 0, bottom: 0 }),
     [],
   );
 
-  const flyTo = useCallback((options: FlyToOptions) => {
+  // Pan limits are applied on arrival: set before take-off, they snap the camera to the destination
+  const flyTo = useCallback((options: FlyToOptions, boundsOnArrival?: LngLatBoundsLike) => {
     const map = mapRef.current?.getMap();
     if (!map) return;
+    if (pendingBounds.current) {
+      map.off('moveend', pendingBounds.current);
+      pendingBounds.current = null;
+    }
+    map.setMaxBounds(null);
     map.flyTo({ ...options, padding: getPadding(), essential: true });
     // flyTo has already ended any previous movement, so the next moveend closes this flight
     isFlying.current = true;
     map.once('moveend', () => { isFlying.current = false; });
+
+    if (boundsOnArrival) {
+      pendingBounds.current = () => {
+        pendingBounds.current = null;
+        map.setMaxBounds(boundsOnArrival);
+      };
+      map.once('moveend', pendingBounds.current);
+    }
   }, [getPadding]);
 
   const flyToGlobal = useCallback(() => {
-    // Ensure no maxBounds constraints when returning to global view
-    mapRef.current?.getMap().setMaxBounds(null);
     flyTo({
       center: CALDAS_CENTER,
       zoom: GLOBAL_ZOOM,
@@ -210,13 +207,17 @@ export default function AppMap() {
 
     if (activeMunicipality) {
       const camConfig = getMpioCameraConfig(activeMunicipality.name);
+      const [lng, lat] = camConfig.center;
       flyTo({
         center: camConfig.center,
         zoom: camConfig.zoom ?? 14.5,
         pitch: camConfig.pitch ?? 65,
         bearing: camConfig.bearing ?? 0,
         duration: 3000,
-      });
+      }, [
+        [lng - 0.15, lat - 0.15],
+        [lng + 0.15, lat + 0.15],
+      ]);
       pendingRotation.current = () => {
         pendingRotation.current = null;
         startRotation();
@@ -225,7 +226,6 @@ export default function AppMap() {
     } else if (activeSedeId) {
       const sede = SEDES_DATA.find(s => s.id === activeSedeId);
       if (sede) {
-        map.setMaxBounds(null);
         flyTo({
           center: sede.camera ? sede.camera.center : sede.coordinates,
           zoom: sede.camera ? sede.camera.zoom : 9.5,

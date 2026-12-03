@@ -25,7 +25,7 @@ export default function VideoModal() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-12 backdrop-blur-md"
+          className="fixed inset-0 z-[150] flex items-center justify-center p-4 sm:p-12 backdrop-blur-md"
           style={{ backgroundColor: isLight ? 'rgba(0,0,0,0.4)' : 'rgba(0,0,0,0.8)' }}
         >
           <motion.div
