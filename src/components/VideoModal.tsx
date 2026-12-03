@@ -81,7 +81,7 @@ export default function VideoModal() {
                       key={video.id}
                       onClick={() => setActiveVideo(video)}
                       className={cn(
-                        "w-full text-left p-4 rounded-xl flex items-center gap-4 transition-all duration-300 group",
+                        "w-full text-left p-4 rounded-xl flex items-center gap-4 transition-all duration-300 active:scale-95",
                         isActive
                           ? "glass shadow-[0_0_15px_rgba(0,229,255,0.2)]"
                           : "border border-transparent"
@@ -93,16 +93,6 @@ export default function VideoModal() {
                         borderColor: isActive
                           ? (isLight ? 'rgba(234,88,12,0.3)' : 'rgba(34,211,238,0.5)')
                           : undefined,
-                      }}
-                      onMouseEnter={(e) => {
-                        if (!isActive) {
-                          (e.currentTarget as HTMLElement).style.backgroundColor = isLight ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.05)';
-                        }
-                      }}
-                      onMouseLeave={(e) => {
-                        if (!isActive) {
-                          (e.currentTarget as HTMLElement).style.backgroundColor = '';
-                        }
                       }}
                     >
                       <div className={cn(

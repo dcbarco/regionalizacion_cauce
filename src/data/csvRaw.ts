@@ -188,5 +188,4 @@ export const rawCsvData = `,ESTRATEGIA,FACULTAD,SNIES,PROGRAMA,I.E. ,2023-1,2023
 ,U EN TU PUEBLO,IA E INGENIERIAS,90810,T.P. en Operaciones de la Cadena Logística,Universidad de Caldas - EGRESADOS,0,0,0,0,0,18,18,CALDAS ,Manizales,CENTRO SUR
 ,U EN TU PUEBLO,IA E INGENIERIAS,116487,T.P. en Seguridad y Salud en el Trabajo,Universidad de Caldas - EGRESADOS,0,0,0,0,0,37,37,CALDAS ,Manizales,CENTRO SUR
 ,U EN TU PUEBLO,IA E INGENIERIAS,116487,T.P. en Seguridad y Salud en el Trabajo,Cruz Roja Colombiana - EGRESADOS,0,0,0,0,0,24,24,CALDAS ,Manizales,CENTRO SUR
-,U EN TU PUEBLO,IA E INGENIERIAS,116487,T.P. en Seguridad y Salud en el Trabajo,IE Nazario Restrepo,0,0,0,0,30,0,30,CALDAS ,Viterbo,OCCIDENTE
-,,,,,,344,722,1183,354,2048,537,5188,,,`
+,U EN TU PUEBLO,IA E INGENIERIAS,116487,T.P. en Seguridad y Salud en el Trabajo,IE Nazario Restrepo,0,0,0,0,30,0,30,CALDAS ,Viterbo,OCCIDENTE`

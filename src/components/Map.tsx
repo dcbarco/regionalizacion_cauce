@@ -41,6 +41,7 @@ export default function AppMap() {
     activeSedeId,
     setActiveSedeId,
     isSidebarOpen,
+    setSidebarOpen,
     isVideoModalOpen,
     setVideoModalOpen,
     theme,
@@ -440,7 +441,7 @@ export default function AppMap() {
               }}
               title="Repositorio de Anécdotas"
             >
-              <PlayCircle className="w-6 h-6 group-hover:scale-110 transition-transform" />
+              <PlayCircle className="w-6 h-6" />
             </button>
           </div>
         )}
@@ -487,7 +488,7 @@ function SedeMarker({ sede, isActive, isFaded, isLight, onToggle }: SedeMarkerPr
         <div
           className={`relative group cursor-pointer flex flex-col items-center transition-all duration-500 ease-out ${
             isFaded ? 'opacity-30 scale-90' : 'opacity-100 scale-100'
-          } ${isActive ? 'scale-110' : 'hover:scale-105'}`}
+          } ${isActive ? 'scale-110' : 'active:scale-95'}`}
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -568,7 +569,7 @@ function SedeMarker({ sede, isActive, isFaded, isLight, onToggle }: SedeMarkerPr
                   />
                 )}
                 <div
-                  className={`${isSedeLocation ? 'mt-7' : 'mt-2'} px-2 py-1 backdrop-blur-md border rounded-md text-[11px] font-bold tracking-widest uppercase shadow-xl relative z-10 transition-transform hover:scale-110`}
+                  className={`${isSedeLocation ? 'mt-7' : 'mt-2'} px-2 py-1 backdrop-blur-md border rounded-md text-[11px] font-bold tracking-widest uppercase shadow-xl relative z-10`}
                   style={{
                     backgroundColor: isLight ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.8)',
                     borderColor: isLight ? 'rgba(234,88,12,0.4)' : 'rgba(255,123,0,0.5)',
@@ -603,7 +604,7 @@ function SedeDetailPanel({ sede, isLight }: SedeDetailPanelProps) {
               setActiveSedeId(null);
               setSidebarOpen(true);
             }}
-            className="absolute top-6 right-6 z-20 p-2 rounded-full glass border transition-all hover:scale-110 active:scale-95 shadow-lg cursor-pointer"
+            className="absolute top-6 right-6 z-20 p-2 rounded-full glass border transition-all active:scale-95 shadow-lg cursor-pointer"
             style={{
               color: isLight ? '#1a1a2e' : '#fff',
               borderColor: isLight ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.2)',
@@ -642,25 +643,25 @@ function SedeDetailPanel({ sede, isLight }: SedeDetailPanelProps) {
             {sede.image && (
               <div
                 onClick={() => setIsExpanded(true)}
-                className="mb-6 rounded-2xl overflow-hidden border shadow-lg group relative h-44 bg-slate-900/10 cursor-pointer transition-all duration-300 hover:shadow-2xl active:scale-[0.99]"
+                className="mb-6 rounded-2xl overflow-hidden border shadow-lg relative h-44 bg-slate-900/10 cursor-pointer transition-all duration-300 active:scale-[0.99]"
                 style={{
                   borderColor: isLight ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.15)',
                 }}
-                title="Haz clic para ampliar la fotografía"
+                title="Toca para ampliar la fotografía"
               >
                 <img
                   src={sede.image}
                   alt={sede.name}
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="w-full h-full object-cover"
                   onError={(e) => {
                     (e.currentTarget as HTMLElement).style.display = 'none';
                   }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60" />
 
-                {/* Hover overlay hint */}
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/35 backdrop-blur-[2px]">
-                  <div className="px-3.5 py-2 rounded-full glass border border-white/40 flex items-center gap-2 text-white text-xs font-mono shadow-2xl transform group-hover:scale-105 transition-transform">
+                {/* Always visible: touch screens have no hover */}
+                <div className="absolute bottom-2 right-2 pointer-events-none">
+                  <div className="px-3.5 py-2 rounded-full bg-black/60 border border-white/40 flex items-center gap-2 text-white text-xs font-mono shadow-2xl">
                     <Maximize2 className="w-4 h-4" />
                     <span>Ampliar foto</span>
                   </div>
@@ -739,7 +740,7 @@ function SedeDetailPanel({ sede, isLight }: SedeDetailPanelProps) {
               {/* Close Button */}
               <button
                 onClick={() => setIsExpanded(false)}
-                className="absolute top-4 right-4 z-20 p-3 rounded-full glass border transition-all hover:scale-110 active:scale-95 shadow-xl"
+                className="absolute top-4 right-4 z-20 p-3 rounded-full glass border transition-all active:scale-95 shadow-xl"
                 style={{
                   color: isLight ? '#1a1a2e' : '#fff',
                   backgroundColor: isLight ? 'rgba(255,255,255,0.9)' : 'rgba(30,41,59,0.9)',

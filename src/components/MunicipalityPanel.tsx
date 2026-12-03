@@ -101,7 +101,7 @@ export default function MunicipalityPanel() {
               </div>
               <button 
                 onClick={() => setActiveInstitutionId(null)}
-                className="absolute top-0 right-0 p-2 rounded-full border flex items-center justify-center shadow-lg transition-all duration-300 active:scale-90 hover:scale-105"
+                className="absolute top-0 right-0 p-2 rounded-full border flex items-center justify-center shadow-lg transition-all duration-300 active:scale-90"
                 style={{
                   color: '#ea580c',
                   backgroundColor: isLight ? 'rgba(255, 255, 255, 0.8)' : 'rgba(30, 41, 59, 0.8)',
@@ -291,16 +291,6 @@ export default function MunicipalityPanel() {
                       backgroundColor: isActive
                         ? (isLight ? 'rgba(234,88,12,0.08)' : 'rgba(34,211,238,0.1)')
                         : undefined,
-                    }}
-                    onMouseEnter={(e) => {
-                      if (!isActive) {
-                        (e.currentTarget as HTMLElement).style.backgroundColor = isLight ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.05)';
-                      }
-                    }}
-                    onMouseLeave={(e) => {
-                      if (!isActive) {
-                        (e.currentTarget as HTMLElement).style.backgroundColor = '';
-                      }
                     }}
                   >
                     <div className="flex justify-between items-start gap-4">

@@ -79,7 +79,7 @@ export default function Sidebar() {
                         "py-1.5 px-2.5 rounded-lg text-left transition-all duration-200 flex flex-col justify-between border cursor-pointer",
                         isActive
                           ? "shadow-[0_0_12px_rgba(234,88,12,0.25)] font-semibold"
-                          : "hover:bg-black/5 dark:hover:bg-white/5"
+                          : "active:scale-95"
                       )}
                       style={{
                         backgroundColor: isActive
@@ -162,16 +162,6 @@ export default function Sidebar() {
                         backgroundColor: isActive
                           ? (isLight ? 'rgba(234,88,12,0.08)' : 'rgba(34,211,238,0.1)')
                           : undefined,
-                      }}
-                      onMouseEnter={(e) => {
-                        if (!isActive) {
-                          (e.currentTarget as HTMLElement).style.backgroundColor = isLight ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.05)';
-                        }
-                      }}
-                      onMouseLeave={(e) => {
-                        if (!isActive) {
-                          (e.currentTarget as HTMLElement).style.backgroundColor = '';
-                        }
                       }}
                     >
                       <div>

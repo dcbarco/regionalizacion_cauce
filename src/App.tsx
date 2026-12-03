@@ -36,25 +36,37 @@ function AppContent() {
       window.dispatchEvent(new CustomEvent('app:inactivity-reset'));
     };
 
+    // A visitor watching a testimony is not touching the screen, but is not gone
+    const isVideoPlaying = () =>
+      Array.from(document.querySelectorAll('video')).some((v) => !v.paused && !v.ended);
+
     const resetTimer = () => {
       clearTimeout(timeoutId);
-      timeoutId = setTimeout(resetApp, 20000); // 20 seconds of inactivity
+      timeoutId = setTimeout(() => {
+        if (isVideoPlaying()) resetTimer();
+        else resetApp();
+      }, 20000); // 20 seconds of inactivity
     };
 
     // Initialize timer
     resetTimer();
 
-    // Only real interactions reset the timer — NOT mousemove/wheel,
-    // so simply dragging or zooming the map does not count as activity.
+    // Touching the screen restarts the countdown
     window.addEventListener('mousedown', resetTimer);
     window.addEventListener('keydown', resetTimer);
     window.addEventListener('touchstart', resetTimer);
+    // Restart the full countdown when a video stops. Media events do not bubble,
+    // so they are caught in the capture phase.
+    document.addEventListener('pause', resetTimer, true);
+    document.addEventListener('ended', resetTimer, true);
 
     return () => {
       clearTimeout(timeoutId);
       window.removeEventListener('mousedown', resetTimer);
       window.removeEventListener('keydown', resetTimer);
       window.removeEventListener('touchstart', resetTimer);
+      document.removeEventListener('pause', resetTimer, true);
+      document.removeEventListener('ended', resetTimer, true);
     };
   }, [
     setActiveMunicipality,

@@ -40,9 +40,6 @@ export const MPIO_COORDINATES: Record<string, [number, number]> = {
   "Pueblo Rico": [-76.0469, 5.2344],
   "Belén de Umbria": [-75.8697, 5.1978],
   "Guática": [-75.8011, 5.3150],
-
-  // === Vaupés ===
-  "MITÚ": [-70.2344, 1.2589],
 };
 
 // Build a normalized lookup map for case-insensitive / trimmed matching
@@ -180,12 +177,6 @@ export const MPIO_CAMERA_CONFIGS: Record<string, MpioCameraConfig> = {
     bearing: 97.8
   },
   "Mistrató": {
-    center: [-75.88237, 5.29201],
-    zoom: 15.93,
-    pitch: 59,
-    bearing: 10.4
-  },
-  "Mitú": {
     center: [-75.88237, 5.29201],
     zoom: 15.93,
     pitch: 59,
