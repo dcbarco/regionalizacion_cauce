@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useEffect } from 'react';
 import { useAppStore } from '../store/appStore';
 import { motion, AnimatePresence } from 'motion/react';
 import { Users, Building, ArrowLeft, Droplets, ChevronLeft, ChevronRight, Info, X } from 'lucide-react';
@@ -19,15 +19,16 @@ export default function MunicipalityPanel() {
     activeInstitutionId,
     setActiveInstitutionId,
     setSidebarOpen,
+    isPanelCollapsed: isCollapsed,
+    setPanelCollapsed: setIsCollapsed,
     theme,
   } = useAppStore();
 
   const isLight = theme === 'light';
-  const [isCollapsed, setIsCollapsed] = useState(false);
 
   useEffect(() => {
     setIsCollapsed(false);
-  }, [activeMunicipality?.name]);
+  }, [activeMunicipality?.name, setIsCollapsed]);
 
   const activeInstitution = useMemo(() => {
     if (!activeMunicipality || !activeInstitutionId) return null;

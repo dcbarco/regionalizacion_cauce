@@ -147,6 +147,7 @@ export default function Sidebar() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.95 }}
                       onClick={() => {
+                        if (isActive) window.dispatchEvent(new CustomEvent('app:refocus'));
                         setActiveMunicipality(m);
                         setActiveSedeId(null);
                         setSidebarOpen(false);

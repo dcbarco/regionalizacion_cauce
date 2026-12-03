@@ -9,6 +9,8 @@ interface AppState {
   activeInstitutionId: string | null;
   activeSedeId: string | null;
   isSidebarOpen: boolean;
+  isPanelCollapsed: boolean;
+  setPanelCollapsed: (collapsed: boolean) => void;
   setActiveMunicipality: (m: Municipality | null) => void;
   setActiveInstitutionId: (id: string | null) => void;
   setActiveSedeId: (id: string | null) => void;
@@ -27,6 +29,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [activeInstitutionId, setActiveInstitutionId] = useState<string | null>(null);
   const [activeSedeId, setActiveSedeId] = useState<string | null>(null);
   const [isSidebarOpen, setSidebarOpen] = useState(true);
+  const [isPanelCollapsed, setPanelCollapsed] = useState(false);
   const [isVideoModalOpen, setVideoModalOpen] = useState(false);
   const [theme, setTheme] = useState<Theme>('light');
 
@@ -54,6 +57,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         activeInstitutionId,
         activeSedeId,
         isSidebarOpen,
+        isPanelCollapsed,
+        setPanelCollapsed,
         setActiveMunicipality,
         setActiveInstitutionId,
         setActiveSedeId,

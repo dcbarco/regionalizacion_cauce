@@ -8,7 +8,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { SEDES_DATA } from '../data/sedesData';
 import { getMpioCoordinates, getMpioCameraConfig } from '../data/coordinates';
 import caldasBoundary from '../data/caldasBoundary.json';
-import type { Map as MaplibreMap } from 'maplibre-gl';
+import type { Map as MaplibreMap, FlyToOptions } from 'maplibre-gl';
 
 const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN;
 
@@ -138,29 +138,106 @@ export default function AppMap() {
     }
   }, [isLocal, waterOpacity, isLight, cacheWaterLayerIds]);
 
-  const flyToGlobal = useCallback(() => {
+  // Read through a ref so that opening or closing the menu does not re-run camera flights
+  const isSidebarOpenRef = useRef(isSidebarOpen);
+  isSidebarOpenRef.current = isSidebarOpen;
+  const isFlying = useRef(false);
+  const pendingRotation = useRef<(() => void) | null>(null);
+
+  const getPadding = useCallback(
+    () => ({ left: isSidebarOpenRef.current ? 320 : 0, right: 0, top: 0, bottom: 0 }),
+    [],
+  );
+
+  const flyTo = useCallback((options: FlyToOptions) => {
     const map = mapRef.current?.getMap();
     if (!map) return;
+    map.flyTo({ ...options, padding: getPadding(), essential: true });
+    // flyTo has already ended any previous movement, so the next moveend closes this flight
+    isFlying.current = true;
+    map.once('moveend', () => { isFlying.current = false; });
+  }, [getPadding]);
+
+  const flyToGlobal = useCallback(() => {
     // Ensure no maxBounds constraints when returning to global view
-    map.setMaxBounds(null);
-    map.flyTo({
+    mapRef.current?.getMap().setMaxBounds(null);
+    flyTo({
       center: CALDAS_CENTER,
       zoom: GLOBAL_ZOOM,
       pitch: GLOBAL_PITCH,
       bearing: GLOBAL_BEARING,
-      padding: { left: isSidebarOpen ? 320 : 0, right: 0, top: 0, bottom: 0 },
       duration: 2000,
-      essential: true,
     });
-  }, [isSidebarOpen]);
+  }, [flyTo]);
 
+  // Stops the rotation, including one still waiting for its flight to finish
   const stopRotation = useCallback(() => {
     isRotating.current = false;
+    if (pendingRotation.current) {
+      mapRef.current?.getMap().off('moveend', pendingRotation.current);
+      pendingRotation.current = null;
+    }
     if (animationRef.current !== null) {
       cancelAnimationFrame(animationRef.current);
       animationRef.current = null;
     }
   }, []);
+
+  const startRotation = useCallback(() => {
+    const map = mapRef.current?.getMap();
+    if (!map) return;
+    isRotating.current = true;
+    lastRotationTime.current = performance.now();
+
+    const animate = (now: number) => {
+      if (!isRotating.current) return;
+      // Time-delta-based rotation for consistent speed regardless of frame rate
+      const delta = now - lastRotationTime.current;
+      lastRotationTime.current = now;
+      // 3 degrees per second. setBearing would cut off an ease in progress
+      // (the menu padding adjustment), so wait for it to finish.
+      if (!map.isEasing()) map.setBearing((map.getBearing() + delta * 0.003) % 360);
+      animationRef.current = requestAnimationFrame(animate);
+    };
+    animationRef.current = requestAnimationFrame(animate);
+  }, []);
+
+  const flyToSelection = useCallback(() => {
+    const map = mapRef.current?.getMap();
+    if (!map) return;
+
+    stopRotation();
+
+    if (activeMunicipality) {
+      const camConfig = getMpioCameraConfig(activeMunicipality.name);
+      flyTo({
+        center: camConfig.center,
+        zoom: camConfig.zoom ?? 14.5,
+        pitch: camConfig.pitch ?? 65,
+        bearing: camConfig.bearing ?? 0,
+        duration: 3000,
+      });
+      pendingRotation.current = () => {
+        pendingRotation.current = null;
+        startRotation();
+      };
+      map.once('moveend', pendingRotation.current);
+    } else if (activeSedeId) {
+      const sede = SEDES_DATA.find(s => s.id === activeSedeId);
+      if (sede) {
+        map.setMaxBounds(null);
+        flyTo({
+          center: sede.camera ? sede.camera.center : sede.coordinates,
+          zoom: sede.camera ? sede.camera.zoom : 9.5,
+          pitch: sede.camera ? sede.camera.pitch : GLOBAL_PITCH,
+          bearing: sede.camera ? sede.camera.bearing : GLOBAL_BEARING,
+          duration: 1500,
+        });
+      }
+    } else {
+      flyToGlobal();
+    }
+  }, [activeMunicipality, activeSedeId, stopRotation, startRotation, flyTo, flyToGlobal]);
 
   // Listen for the global inactivity-reset event from App.tsx so the map
   // always returns to the default Caldas overview — even when the user only
@@ -177,63 +254,17 @@ export default function AppMap() {
   }, [stopRotation, flyToGlobal]);
 
   // ---------- SAFE CAMERA LOGIC ----------
+  // Fly only when the selection changes
   useEffect(() => {
-    const map = mapRef.current?.getMap();
-    if (!map) return;
-
-    stopRotation();
-
-    if (activeMunicipality) {
-      const camConfig = getMpioCameraConfig(activeMunicipality.name);
-      map.flyTo({
-        center: camConfig.center,
-        zoom: camConfig.zoom ?? 14.5,
-        pitch: camConfig.pitch ?? 65,
-        bearing: camConfig.bearing ?? 0,
-        padding: { left: isSidebarOpen ? 320 : 0, right: 0, top: 0, bottom: 0 },
-        duration: 3000,
-        essential: true,
-      });
-
-      map.once('moveend', () => {
-        if (!activeMunicipality || isRotating.current) return;
-        isRotating.current = true;
-        lastRotationTime.current = performance.now();
-        let bearing = map.getBearing();
-
-        const animate = (now: number) => {
-          if (!isRotating.current) return;
-          // Time-delta-based rotation for consistent speed regardless of frame rate
-          const delta = now - lastRotationTime.current;
-          lastRotationTime.current = now;
-          // 3 degrees per second → 0.003 deg/ms
-          bearing += delta * 0.003;
-          map.setBearing(bearing % 360);
-          animationRef.current = requestAnimationFrame(animate);
-        };
-        animationRef.current = requestAnimationFrame(animate);
-      });
-    } else if (activeSedeId) {
-      const sede = SEDES_DATA.find(s => s.id === activeSedeId);
-      if (sede) {
-        map.setMaxBounds(null);
-        map.flyTo({
-          center: sede.camera ? sede.camera.center : sede.coordinates,
-          zoom: sede.camera ? sede.camera.zoom : 9.5,
-          pitch: sede.camera ? sede.camera.pitch : GLOBAL_PITCH,
-          bearing: sede.camera ? sede.camera.bearing : GLOBAL_BEARING,
-          padding: { left: isSidebarOpen ? 320 : 0, right: 0, top: 0, bottom: 0 },
-          duration: 1500,
-          essential: true,
-        });
-      }
-    } else {
-      map.setMaxBounds(null);
-      flyToGlobal();
-    }
-
+    flyToSelection();
     return stopRotation;
-  }, [activeMunicipality, activeSedeId, stopRotation, flyToGlobal, isSidebarOpen]);
+  }, [flyToSelection, stopRotation]);
+
+  // Tapping the already selected municipality in the menu re-centres it
+  useEffect(() => {
+    window.addEventListener('app:refocus', flyToSelection);
+    return () => window.removeEventListener('app:refocus', flyToSelection);
+  }, [flyToSelection]);
 
   const prevActiveSedeIdRef = useRef(activeSedeId);
   const prevActiveMunicipalityRef = useRef(activeMunicipality);
@@ -247,14 +278,14 @@ export default function AppMap() {
     const mpioChanged = prevActiveMunicipalityRef.current !== activeMunicipality;
 
     if (!sedeChanged && !mpioChanged) {
-      map.easeTo({
-        padding: { left: isSidebarOpen ? 320 : 0, right: 0, top: 0, bottom: 0 },
-        duration: 500,
-      });
+      // Menu toggled: keep the visitor's framing. A flight still under way is
+      // restarted so it lands with the new padding.
+      if (isFlying.current) flyToSelection();
+      else map.easeTo({ padding: getPadding(), duration: 500 });
     }
     prevActiveSedeIdRef.current = activeSedeId;
     prevActiveMunicipalityRef.current = activeMunicipality;
-  }, [isSidebarOpen, activeSedeId, activeMunicipality]);
+  }, [isSidebarOpen, activeSedeId, activeMunicipality, flyToSelection, getPadding]);
 
   useEffect(() => {
     const map = mapRef.current?.getMap();
@@ -340,7 +371,8 @@ export default function AppMap() {
         ref={mapRef}
         initialViewState={initialViewState}
         mapStyle={mapStyle}
-        onDragStart={stopRotation}
+        onTouchStart={stopRotation}
+        onMouseDown={stopRotation}
         terrain={{ source: 'terrain-source', exaggeration: 1.5 }}
         onClick={(e) => {
           if (isLocal) {

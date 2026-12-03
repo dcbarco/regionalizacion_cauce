@@ -14,6 +14,8 @@ import ThemeToggle from './components/ThemeToggle';
 function AppContent() {
   const { 
     activeMunicipality,
+    activeSedeId,
+    isPanelCollapsed,
     setActiveMunicipality,
     setActiveInstitutionId,
     setActiveSedeId,
@@ -76,6 +78,11 @@ function AppContent() {
     setSidebarOpen
   ]);
 
+  // Keep the theme toggle beside whichever right-hand panel is open
+  const themeToggleRight = activeMunicipality
+    ? (isPanelCollapsed ? 24 : 474)
+    : activeSedeId ? 456 : 24;
+
   return (
     <div className={`relative w-full h-screen overflow-hidden selection:bg-cyan-500/30 ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>
       <AppMap />
@@ -83,8 +90,8 @@ function AppContent() {
       <MunicipalityPanel />
       <VideoModal />
 
-      {/* Theme Toggle — top-right corner, always visible */}
-      <div className="absolute top-6 right-6 z-30">
+      {/* Theme Toggle — top-right, always visible */}
+      <div className="absolute top-6 z-30 transition-all duration-500" style={{ right: themeToggleRight }}>
         <ThemeToggle />
       </div>
     </div>
