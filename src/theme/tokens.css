@@ -1,0 +1,167 @@
+/*
+ * Colores y medidas de la interfaz. Es el único lugar donde se definen.
+ * :root es el tema oscuro; :root.light lo reemplaza en el tema claro.
+ */
+
+:root {
+  /* Medidas en rem: escalan con el tamaño de letra raíz */
+  --sidebar-width: 20rem;
+  --sede-panel-width: 25rem;
+  --mpio-panel-width: 28.125rem;
+  --popup-width: 23.75rem;
+  --playlist-width: 21.875rem;
+
+  /* Marca (iguales en ambos temas) */
+  --ui-brand: #ea580c;
+  --ui-brand-bright: #f97316;
+  --ui-impact-dot: #fb923c;
+
+  /* Tema oscuro */
+  --ui-accent: #22d3ee;
+  --ui-accent-soft: #67e8f9;
+  --ui-title: #fff;
+  --ui-subtitle: #cffafe;
+  --ui-text-muted: #9ca3af;
+  --ui-text-faint: #9ca3af;
+  --ui-text-faint-alt: #6b7280;
+  --ui-label: #9ca3af;
+  --ui-label-bright: #fff;
+  --ui-chip-text: #e5e7eb;
+  --ui-legend-text: #d1d5db;
+  --ui-secondary: #a78bfa;
+  --ui-on-accent: #000000;
+  --ui-on-accent-track: rgba(0,0,0,0.2);
+  --ui-accent-wash: rgba(34,211,238,0.1);
+  --ui-fill-subtle: rgba(255,255,255,0.05);
+  --ui-line: rgba(255,255,255,0.1);
+  --ui-line-medium: rgba(255,255,255,0.15);
+  --ui-line-strong: rgba(255,255,255,0.2);
+  --ui-separator-dot: rgba(255,255,255,0.3);
+  --ui-chevron: rgba(255,255,255,0.2);
+  --ui-map-backdrop: #000;
+  --ui-marker-bg: rgba(34,211,238,0.2);
+  --ui-marker-bg-active: rgba(34,211,238,0.4);
+  --ui-marker-border: rgba(34,211,238,0.5);
+  --ui-marker-glow: 0 0 15px rgba(0,229,255,0.4);
+  --ui-marker-glow-active: 0 0 30px rgba(0,229,255,0.8);
+  --ui-marker-icon-active: #fff;
+  --ui-impact-dot-border: #fff;
+  --ui-impact-label-bg: rgba(0,0,0,0.8);
+  --ui-impact-label-border: rgba(255,123,0,0.5);
+  --ui-glow-primary: rgba(34,211,238,0.2);
+  --ui-glow-secondary: rgba(168,85,247,0.2);
+  --ui-badge-bg: rgba(0,229,255,0.2);
+  --ui-badge-border: rgba(0,229,255,0.5);
+  --ui-photo-border: rgba(255, 255, 255, 0.15);
+  --ui-box-bg: rgba(0,0,0,0.4);
+  --ui-box-border: rgba(255,255,255,0.1);
+  --ui-total-gradient: linear-gradient(135deg, rgba(34,211,238,0.2) 0%, rgba(168,85,247,0.2) 100%);
+  --ui-total-border: rgba(0,229,255,0.3);
+  --ui-lightbox-bg: rgba(15,23,42,0.9);
+  --ui-lightbox-border: rgba(255,255,255,0.2);
+  --ui-lightbox-button-bg: rgba(30,41,59,0.9);
+  --ui-popup-bg: rgba(20, 20, 25, 0.5);
+  --ui-popup-border: rgba(255, 255, 255, 0.15);
+  --ui-popup-line: rgba(255,255,255,0.08);
+  --ui-popup-button-bg: rgba(30, 41, 59, 0.8);
+  --ui-popup-button-border: rgba(255, 255, 255, 0.1);
+  --ui-popup-row-bg: rgba(30, 41, 59, 0.4);
+  --ui-popup-row-border: rgba(255, 255, 255, 0.1);
+  --ui-tooltip-bg: #0f1115;
+  --ui-tooltip-border: rgba(255,255,255,0.1);
+  --ui-tooltip-item: #00E5FF;
+  --ui-sede-button-text: #e2e8f0;
+  --ui-sede-button-bg: rgba(255,255,255,0.03);
+  --ui-sede-button-bg-active: rgba(34,211,238,0.15);
+  --ui-sede-button-border: rgba(255,255,255,0.08);
+  --ui-sede-button-dot: rgba(255,255,255,0.2);
+  --ui-overlay: rgba(0,0,0,0.8);
+  --ui-player-bg: rgba(0,0,0,0.9);
+  --ui-playlist-bg: rgba(0,0,0,0.4);
+  --ui-playlist-active-bg: rgba(34,211,238,0.2);
+  --ui-playlist-active-border: rgba(34,211,238,0.5);
+  --ui-toggle-track: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+  --ui-toggle-track-shadow: 0 2px 12px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+  --ui-toggle-sun: #475569;
+  --ui-toggle-moon: #818cf8;
+  --ui-toggle-thumb: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);
+  --ui-toggle-thumb-shadow: 0 2px 8px rgba(99,102,241,0.5), 0 0 16px rgba(129,140,248,0.3);
+}
+
+:root.light {
+  --ui-accent: #ea580c;
+  --ui-accent-soft: #ea580c;
+  --ui-title: #1a1a2e;
+  --ui-subtitle: #c2410c;
+  --ui-text-muted: #6b7280;
+  --ui-text-faint: #8888aa;
+  --ui-text-faint-alt: #8888aa;
+  --ui-label: #4a4a6a;
+  --ui-label-bright: #4a4a6a;
+  --ui-chip-text: #374151;
+  --ui-legend-text: #374151;
+  --ui-secondary: #7c3aed;
+  --ui-on-accent: #ffffff;
+  --ui-on-accent-track: rgba(255,255,255,0.3);
+  --ui-accent-wash: rgba(234,88,12,0.08);
+  --ui-fill-subtle: rgba(0,0,0,0.04);
+  --ui-line: rgba(0,0,0,0.06);
+  --ui-line-medium: rgba(0,0,0,0.1);
+  --ui-line-strong: rgba(0,0,0,0.1);
+  --ui-separator-dot: rgba(0,0,0,0.15);
+  --ui-chevron: rgba(0,0,0,0.15);
+  --ui-map-backdrop: #e8eef5;
+  --ui-marker-bg: rgba(234,88,12,0.15);
+  --ui-marker-bg-active: rgba(234,88,12,0.3);
+  --ui-marker-border: rgba(234,88,12,0.4);
+  --ui-marker-glow: 0 0 10px rgba(234,88,12,0.3);
+  --ui-marker-glow-active: 0 0 20px rgba(234,88,12,0.5);
+  --ui-marker-icon-active: #c2410c;
+  --ui-impact-dot-border: #ea580c;
+  --ui-impact-label-bg: rgba(255,255,255,0.9);
+  --ui-impact-label-border: rgba(234,88,12,0.4);
+  --ui-glow-primary: rgba(234,88,12,0.1);
+  --ui-glow-secondary: rgba(139,92,246,0.1);
+  --ui-badge-bg: rgba(234,88,12,0.1);
+  --ui-badge-border: rgba(234,88,12,0.3);
+  --ui-photo-border: rgba(0, 0, 0, 0.08);
+  --ui-box-bg: rgba(0,0,0,0.03);
+  --ui-box-border: rgba(0,0,0,0.08);
+  --ui-total-gradient: linear-gradient(135deg, rgba(234,88,12,0.1) 0%, rgba(139,92,246,0.1) 100%);
+  --ui-total-border: rgba(234,88,12,0.2);
+  --ui-lightbox-bg: rgba(255,255,255,0.9);
+  --ui-lightbox-border: rgba(255,255,255,0.4);
+  --ui-lightbox-button-bg: rgba(255,255,255,0.9);
+  --ui-popup-bg: rgba(255, 255, 255, 0.35);
+  --ui-popup-border: rgba(255, 255, 255, 0.5);
+  --ui-popup-line: rgba(0,0,0,0.06);
+  --ui-popup-button-bg: rgba(255, 255, 255, 0.8);
+  --ui-popup-button-border: rgba(255, 255, 255, 0.9);
+  --ui-popup-row-bg: rgba(255, 255, 255, 0.35);
+  --ui-popup-row-border: rgba(255, 255, 255, 0.5);
+  --ui-tooltip-bg: #fff;
+  --ui-tooltip-border: rgba(0,0,0,0.1);
+  --ui-tooltip-item: #ea580c;
+  --ui-sede-button-text: #1a1a2e;
+  --ui-sede-button-bg: rgba(0,0,0,0.02);
+  --ui-sede-button-bg-active: rgba(234,88,12,0.12);
+  --ui-sede-button-border: rgba(0,0,0,0.08);
+  --ui-sede-button-dot: rgba(0,0,0,0.2);
+  --ui-overlay: rgba(0,0,0,0.4);
+  --ui-player-bg: #0f172a;
+  --ui-playlist-bg: rgba(255,255,255,0.6);
+  --ui-playlist-active-bg: rgba(234,88,12,0.08);
+  --ui-playlist-active-border: rgba(234,88,12,0.3);
+  --ui-toggle-track: linear-gradient(135deg, #e0e7ff 0%, #bae6fd 100%);
+  --ui-toggle-track-shadow: 0 2px 12px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.5);
+  --ui-toggle-sun: #f59e0b;
+  --ui-toggle-moon: #94a3b8;
+  --ui-toggle-thumb: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  --ui-toggle-thumb-shadow: 0 2px 8px rgba(245,158,11,0.5), 0 0 16px rgba(251,191,36,0.3);
+}
+
+@theme {
+  --text-micro: 0.5625rem;
+  --text-caption: 0.625rem;
+  --text-label: 0.6875rem;
+}

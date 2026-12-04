@@ -9,15 +9,11 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="relative flex items-center w-[72px] h-9 rounded-full p-1 transition-all duration-500 cursor-pointer group active:scale-95"
+      className="relative flex items-center w-18 h-9 rounded-full p-1 transition-all duration-500 cursor-pointer group active:scale-95"
       style={{
-        background: isLight
-          ? 'linear-gradient(135deg, #e0e7ff 0%, #bae6fd 100%)'
-          : 'linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%)',
-        border: `1px solid ${isLight ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.15)'}`,
-        boxShadow: isLight
-          ? '0 2px 12px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.5)'
-          : '0 2px 12px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05)',
+        background: 'var(--ui-toggle-track)',
+        border: '1px solid var(--ui-line-medium)',
+        boxShadow: 'var(--ui-toggle-track-shadow)',
       }}
       title={isLight ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'}
       aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
@@ -27,14 +23,14 @@ export default function ThemeToggle() {
         <Sun
           className="w-4 h-4 transition-all duration-500"
           style={{
-            color: isLight ? '#f59e0b' : '#475569',
+            color: 'var(--ui-toggle-sun)',
             opacity: isLight ? 0.4 : 0.2,
           }}
         />
         <Moon
           className="w-4 h-4 transition-all duration-500"
           style={{
-            color: isLight ? '#94a3b8' : '#818cf8',
+            color: 'var(--ui-toggle-moon)',
             opacity: isLight ? 0.2 : 0.4,
           }}
         />
@@ -46,12 +42,8 @@ export default function ThemeToggle() {
         transition={{ type: 'spring', stiffness: 500, damping: 30 }}
         className="relative z-10 w-7 h-7 rounded-full flex items-center justify-center"
         style={{
-          background: isLight
-            ? 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)'
-            : 'linear-gradient(135deg, #6366f1 0%, #818cf8 100%)',
-          boxShadow: isLight
-            ? '0 2px 8px rgba(245,158,11,0.5), 0 0 16px rgba(251,191,36,0.3)'
-            : '0 2px 8px rgba(99,102,241,0.5), 0 0 16px rgba(129,140,248,0.3)',
+          background: 'var(--ui-toggle-thumb)',
+          boxShadow: 'var(--ui-toggle-thumb-shadow)',
           marginLeft: isLight ? '0px' : 'auto',
         }}
       >

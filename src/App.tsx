@@ -80,8 +80,8 @@ function AppContent() {
 
   // Keep the theme toggle beside whichever right-hand panel is open
   const themeToggleRight = activeMunicipality
-    ? (isPanelCollapsed ? 24 : 474)
-    : activeSedeId ? 456 : 24;
+    ? (isPanelCollapsed ? '1.5rem' : 'calc(var(--mpio-panel-width) + 1.5rem)')
+    : activeSedeId ? 'calc(var(--sede-panel-width) + 3.5rem)' : '1.5rem';
 
   return (
     <div className={`relative w-full h-screen overflow-hidden selection:bg-cyan-500/30 ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>

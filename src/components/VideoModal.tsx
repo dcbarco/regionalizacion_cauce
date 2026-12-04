@@ -14,9 +14,8 @@ const VIDEOS = [
 ];
 
 export default function VideoModal() {
-  const { isVideoModalOpen, setVideoModalOpen, theme } = useAppStore();
+  const { isVideoModalOpen, setVideoModalOpen } = useAppStore();
   const [activeVideo, setActiveVideo] = useState(VIDEOS[0]);
-  const isLight = theme === 'light';
 
   return (
     <AnimatePresence>
@@ -26,14 +25,14 @@ export default function VideoModal() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-[150] flex items-center justify-center p-4 sm:p-12 backdrop-blur-md"
-          style={{ backgroundColor: isLight ? 'rgba(0,0,0,0.4)' : 'rgba(0,0,0,0.8)' }}
+          style={{ backgroundColor: 'var(--ui-overlay)' }}
         >
           <motion.div
             initial={{ scale: 0.95, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 20 }}
             className="relative w-full max-w-6xl h-[80vh] glass rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row"
-            style={{ border: `1px solid ${isLight ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.2)'}` }}
+            style={{ border: '1px solid var(--ui-line-strong)' }}
           >
             <button
               onClick={() => {
@@ -42,13 +41,13 @@ export default function VideoModal() {
                 setActiveVideo(VIDEOS[0]);
               }}
               className="absolute top-4 right-4 z-20 glass p-3 rounded-full transition-colors active:scale-95"
-              style={{ color: isLight ? '#1a1a2e' : '#fff' }}
+              style={{ color: 'var(--ui-title)' }}
             >
               <X className="w-6 h-6" />
             </button>
 
             {/* Video Player */}
-            <div className="flex-1 relative h-[50%] md:h-full min-h-0 min-w-0" style={{ backgroundColor: isLight ? '#0f172a' : 'rgba(0,0,0,0.9)' }}>
+            <div className="flex-1 relative h-[50%] md:h-full min-h-0 min-w-0" style={{ backgroundColor: 'var(--ui-player-bg)' }}>
               <video
                 key={activeVideo.id}
                 src={activeVideo.src}
@@ -60,15 +59,15 @@ export default function VideoModal() {
 
             {/* Playlist Sidebar */}
             <div
-              className="w-full md:w-[350px] flex flex-col h-[50%] md:h-full min-h-0 shrink-0"
+              className="w-full md:w-(--playlist-width) flex flex-col h-[50%] md:h-full min-h-0 shrink-0"
               style={{
-                backgroundColor: isLight ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.4)',
-                borderLeft: `1px solid ${isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.1)'}`,
+                backgroundColor: 'var(--ui-playlist-bg)',
+                borderLeft: '1px solid var(--ui-line)',
               }}
             >
-              <div className="p-6 shrink-0" style={{ borderBottom: `1px solid ${isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.1)'}` }}>
-                <h3 className="font-serif text-3xl" style={{ color: isLight ? '#1a1a2e' : '#fff' }}>Repositorio</h3>
-                <p className="font-mono text-xs mt-1 uppercase tracking-widest" style={{ color: isLight ? '#ea580c' : '#22d3ee' }}>
+              <div className="p-6 shrink-0" style={{ borderBottom: '1px solid var(--ui-line)' }}>
+                <h3 className="font-serif text-3xl" style={{ color: 'var(--ui-title)' }}>Repositorio</h3>
+                <p className="font-mono text-xs mt-1 uppercase tracking-widest" style={{ color: 'var(--ui-accent)' }}>
                   Anécdotas CAUCE
                 </p>
               </div>
@@ -88,10 +87,10 @@ export default function VideoModal() {
                       )}
                       style={{
                         backgroundColor: isActive
-                          ? (isLight ? 'rgba(234,88,12,0.08)' : 'rgba(34,211,238,0.2)')
+                          ? 'var(--ui-playlist-active-bg)'
                           : undefined,
                         borderColor: isActive
-                          ? (isLight ? 'rgba(234,88,12,0.3)' : 'rgba(34,211,238,0.5)')
+                          ? 'var(--ui-playlist-active-border)'
                           : undefined,
                       }}
                     >
@@ -100,11 +99,11 @@ export default function VideoModal() {
                       )}
                         style={{
                           backgroundColor: isActive
-                            ? (isLight ? '#ea580c' : '#22d3ee')
-                            : (isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.1)'),
+                            ? 'var(--ui-accent)'
+                            : 'var(--ui-line)',
                           color: isActive
-                            ? (isLight ? '#fff' : '#000')
-                            : (isLight ? '#1a1a2e' : '#fff'),
+                            ? 'var(--ui-on-accent)'
+                            : 'var(--ui-title)',
                         }}
                       >
                         <Play className={cn("w-4 h-4 ml-1", isActive ? "fill-current" : "fill-transparent")} />
@@ -112,11 +111,11 @@ export default function VideoModal() {
                       <div className="flex-1 overflow-hidden">
                         <p
                           className="font-serif text-lg truncate transition-colors"
-                          style={{ color: isActive ? (isLight ? '#ea580c' : '#67e8f9') : (isLight ? '#1a1a2e' : '#fff') }}
+                          style={{ color: isActive ? 'var(--ui-accent-soft)' : 'var(--ui-title)' }}
                         >
                           {video.title}
                         </p>
-                        <p className="font-mono text-[10px] uppercase tracking-widest mt-1" style={{ color: isLight ? '#8888aa' : '#6b7280' }}>
+                        <p className="font-mono text-caption uppercase tracking-widest mt-1" style={{ color: 'var(--ui-text-faint-alt)' }}>
                           Testimonio #{video.id}
                         </p>
                       </div>

@@ -1,5 +1,5 @@
-import { createContext, useContext, useState, useMemo, useCallback, useEffect, type ReactNode } from 'react';
-import { parseData, RegionData, Municipality, Institution } from '../lib/dataParser';
+import { createContext, useContext, useState, useMemo, useCallback, useLayoutEffect, type ReactNode } from 'react';
+import { parseData, RegionData, Municipality } from '../lib/dataParser';
 
 export type Theme = 'dark' | 'light';
 
@@ -38,7 +38,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // Sync class on <html> so CSS custom properties respond
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = document.documentElement;
     if (theme === 'light') {
       root.classList.add('light');
