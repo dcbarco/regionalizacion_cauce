@@ -78,8 +78,8 @@ export default function SedeMarker({ sede, isActive, isFaded, onToggle }: SedeMa
 
           {!isActive && (
             <div
-              className="mt-2 px-2 py-1 glass rounded text-micro font-mono shadow-md"
-              style={{ color: 'var(--ui-accent-soft)' }}
+              className="mt-2 px-2 py-1 rounded text-micro font-mono font-semibold shadow-md"
+              style={{ backgroundColor: 'var(--ui-accent)', color: 'var(--ui-on-accent)' }}
             >
               {sede.name}
             </div>

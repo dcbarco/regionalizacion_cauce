@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useState, type RefObject } from 'react';
 import type { MapRef } from 'react-map-gl/maplibre';
 import type { FilterSpecification } from 'maplibre-gl';
-import caldasLabelArea from '../../data/caldasLabelArea.json';
+import caldasSimplified from '../../data/caldasSimplified.json';
 import { useStyleSync } from './useStyleSync';
 
 /** Department, country and continent names are never shown. */
 const ALWAYS_HIDDEN = /^place_(state|country|continent)/;
 
 /** Keeps only the labels inside Caldas (a simplified outline of the department). */
-const INSIDE_CALDAS = ['within', caldasLabelArea] as unknown as FilterSpecification;
+const INSIDE_CALDAS = ['within', caldasSimplified] as unknown as FilterSpecification;
 
 const isInsideCaldas = (f: unknown) => Array.isArray(f) && f[0] === 'within';
 

@@ -10,12 +10,10 @@ import Sidebar from './components/Sidebar';
 import MunicipalityPanel from './components/MunicipalityPanel';
 import VideoModal from './components/VideoModal';
 import ThemeToggle from './components/ThemeToggle';
+import { IS_CAMERA_MODE } from './lib/cameraMode';
 
 function AppContent() {
-  const { 
-    activeMunicipality,
-    activeSedeId,
-    isPanelCollapsed,
+  const {
     setActiveMunicipality,
     setActiveInstitutionId,
     setActiveSedeId,
@@ -25,6 +23,8 @@ function AppContent() {
   } = useAppStore();
 
   useEffect(() => {
+    // Choosing the default view needs the camera to stay where it was left
+    if (IS_CAMERA_MODE) return;
     let timeoutId: ReturnType<typeof setTimeout>;
 
     const resetApp = () => {
@@ -78,11 +78,6 @@ function AppContent() {
     setSidebarOpen
   ]);
 
-  // Keep the theme toggle beside whichever right-hand panel is open
-  const themeToggleRight = activeMunicipality
-    ? (isPanelCollapsed ? '1.5rem' : 'calc(var(--mpio-panel-width) + 3.5rem)')
-    : activeSedeId ? 'calc(var(--sede-panel-width) + 3.5rem)' : '1.5rem';
-
   return (
     <div className={`relative w-full h-screen overflow-hidden selection:bg-cyan-500/30 ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>
       <AppMap />
@@ -90,8 +85,8 @@ function AppContent() {
       <MunicipalityPanel />
       <VideoModal />
 
-      {/* Theme Toggle — top-right, always visible */}
-      <div className="absolute top-6 z-30 transition-all duration-500" style={{ right: themeToggleRight }}>
+      {/* Theme toggle: always in the top-right corner; the right-hand panels start below it */}
+      <div className="absolute top-6 right-6 z-30">
         <ThemeToggle />
       </div>
     </div>

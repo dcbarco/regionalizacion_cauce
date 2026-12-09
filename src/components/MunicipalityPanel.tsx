@@ -53,7 +53,7 @@ export default function MunicipalityPanel() {
           animate={{ x: isCollapsed ? '100%' : 0, opacity: 1 }}
           exit={{ x: '100%', opacity: 0 }}
           transition={{ type: "spring", damping: 25, stiffness: 200 }}
-          className="absolute top-0 right-0 h-full py-8 pr-8 z-20 pointer-events-none"
+          className="absolute top-0 right-0 h-full pt-20 pb-8 pr-8 z-20 pointer-events-none"
         >
           {/* Collapse/expand: stays on screen when the card is hidden */}
           <button

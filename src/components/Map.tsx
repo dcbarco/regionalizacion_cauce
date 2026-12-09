@@ -6,7 +6,7 @@ import { SEDES_DATA } from '../data/sedesData';
 import caldasBoundary from '../data/caldasBoundary.json';
 import {
   CALDAS_CENTER, GLOBAL_ZOOM, GLOBAL_PITCH, GLOBAL_BEARING, STYLE_DARK, STYLE_LIGHT,
-  ADMIN_PAINT, GLOW_PAINT, TERRAIN_TILES, SATELLITE_TILES,
+  ADMIN_PAINT, GLOW_PAINT, WALL_PAINT, TERRAIN_TILES, SATELLITE_TILES,
 } from './map/mapConfig';
 import { useMapCamera } from './map/useMapCamera';
 import { useWaterLayers } from './map/useWaterLayers';
@@ -14,6 +14,12 @@ import { useMapLabels } from './map/useMapLabels';
 import SedeMarker from './map/SedeMarker';
 import SedeDetailPanel from './map/SedeDetailPanel';
 import MapControls from './map/MapControls';
+import CameraLog from './map/CameraLog';
+import { buildCaldasVolume, buildCaldasWall } from './map/caldasWall';
+import { CALDAS_SHAPE, IS_CAMERA_MODE } from '../lib/cameraMode';
+import { getSidebarWidthPx } from '../theme/layout';
+
+const CALDAS_3D = CALDAS_SHAPE === 'muro' ? buildCaldasWall() : buildCaldasVolume();
 
 export default function AppMap() {
   const {
@@ -50,6 +56,8 @@ export default function AppMap() {
     zoom: GLOBAL_ZOOM,
     pitch: GLOBAL_PITCH,
     bearing: GLOBAL_BEARING,
+    // The menu starts open: frame Caldas in the rest of the screen, as flyToGlobal does
+    padding: { left: getSidebarWidthPx(), right: 0, top: 0, bottom: 0 },
   }), []);
 
   const activeSede = SEDES_DATA.find(s => s.id === activeSedeId);
@@ -60,7 +68,8 @@ export default function AppMap() {
         ref={mapRef}
         initialViewState={initialViewState}
         mapStyle={mapStyle}
-        onLoad={() => setIsMapReady(true)}
+        // As soon as the style exists, before the tiles arrive, so the labels never flash
+        onStyleData={() => setIsMapReady(true)}
         onTouchStart={stopRotation}
         onMouseDown={stopRotation}
         terrain={{ source: 'terrain-source', exaggeration: 1.5 }}
@@ -98,6 +107,14 @@ export default function AppMap() {
             <Layer id="caldas-glow" type="line" paint={GLOW_PAINT as any} />
           </Source>
         )}
+
+        {!isLocal && (
+          <Source id="caldas-wall-source" type="geojson" data={CALDAS_3D}>
+            <Layer id="caldas-wall" type="fill-extrusion" paint={WALL_PAINT as any} />
+          </Source>
+        )}
+
+        {IS_CAMERA_MODE && <CameraLog />}
 
         {!isLocal && SEDES_DATA.map((sede) => {
           const isActive = activeSedeId === sede.id;

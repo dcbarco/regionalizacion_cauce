@@ -23,8 +23,8 @@ export default function SedeDetailPanel({ sede }: { sede: SedeConfig }) {
 
   return (
     <>
-      <div className="absolute top-8 right-8 z-[100] w-(--sede-panel-width) pointer-events-none">
-        <article className="card-smoke max-h-[calc(100vh-4rem)] overflow-y-auto touch-pan-y rounded-3xl p-4 pointer-events-auto animate-in slide-in-from-right-4 fade-in duration-500">
+      <div className="absolute top-20 right-8 z-[100] w-(--sede-panel-width) pointer-events-none">
+        <article className="card-smoke max-h-[calc(100vh-7rem)] overflow-y-auto touch-pan-y rounded-3xl p-4 pointer-events-auto animate-in slide-in-from-right-4 fade-in duration-500">
           {/* Photo, with close and expand controls on top of it */}
           <div className="relative h-52 rounded-2xl overflow-hidden" style={{ backgroundColor: 'var(--ui-card-fill)' }}>
             <button
