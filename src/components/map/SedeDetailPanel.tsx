@@ -1,9 +1,21 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { AnimatePresence } from 'motion/react';
-import { Maximize2, X } from 'lucide-react';
+import { Check, Landmark, MapPin, MapPinned, Maximize2, Users, X, type LucideIcon } from 'lucide-react';
 import { useAppStore } from '../../store/appStore';
 import type { SedeConfig } from '../../data/sedesData';
 import PhotoLightbox from './PhotoLightbox';
+
+/** Card section: icon column aligned with the header badge, thin divider on top. */
+function Row({ icon: Icon, children }: { icon: LucideIcon; children: ReactNode }) {
+  return (
+    <div className="flex gap-4 px-1 py-4 border-t" style={{ borderColor: 'var(--ui-card-line)' }}>
+      <div className="w-14 shrink-0 flex justify-center pt-1">
+        <Icon className="w-6 h-6" style={{ color: 'var(--ui-card-text-soft)' }} />
+      </div>
+      <div className="flex-1 min-w-0">{children}</div>
+    </div>
+  );
+}
 
 export default function SedeDetailPanel({ sede }: { sede: SedeConfig }) {
   const { setActiveSedeId, setSidebarOpen } = useAppStore();
@@ -12,119 +24,80 @@ export default function SedeDetailPanel({ sede }: { sede: SedeConfig }) {
   return (
     <>
       <div className="absolute top-8 right-8 z-[100] w-(--sede-panel-width) pointer-events-none">
-        <div className="glass neon-border border-2 p-8 rounded-2xl animate-in slide-in-from-right-4 fade-in duration-500 shadow-2xl relative overflow-hidden pointer-events-auto">
-          <button
-            onClick={() => {
-              setActiveSedeId(null);
-              setSidebarOpen(true);
-            }}
-            className="absolute top-6 right-6 z-20 p-2 rounded-full glass border transition-all active:scale-95 shadow-lg cursor-pointer"
-            style={{
-              color: 'var(--ui-title)',
-              borderColor: 'var(--ui-line-strong)',
-            }}
-            title="Cerrar detalles de sede"
-          >
-            <X className="w-5 h-5" />
-          </button>
-
-          <div className="absolute top-0 right-0 w-32 h-32 blur-3xl rounded-full" style={{ background: 'var(--ui-glow-primary)' }} />
-          <div className="absolute bottom-0 left-0 w-32 h-32 blur-3xl rounded-full" style={{ background: 'var(--ui-glow-secondary)' }} />
-
-          <div className="relative z-10">
-            <div
-              className="inline-block px-3 py-1 text-caption font-mono tracking-[0.2em] uppercase rounded-full mb-4"
-              style={{
-                backgroundColor: 'var(--ui-badge-bg)',
-                color: 'var(--ui-accent)',
-                border: '1px solid var(--ui-badge-border)',
-              }}
+        <article className="card-smoke max-h-[calc(100vh-4rem)] overflow-y-auto touch-pan-y rounded-3xl p-4 pointer-events-auto animate-in slide-in-from-right-4 fade-in duration-500">
+          {/* Photo, with close and expand controls on top of it */}
+          <div className="relative h-52 rounded-2xl overflow-hidden" style={{ backgroundColor: 'var(--ui-card-fill)' }}>
+            <button
+              onClick={() => setIsExpanded(true)}
+              className="block w-full h-full cursor-pointer transition-transform active:scale-[0.99]"
+              title="Toca para ampliar la fotografía"
             >
-              Detalles de Sede
+              <img
+                src={sede.image}
+                alt={sede.name}
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  (e.currentTarget as HTMLElement).style.display = 'none';
+                }}
+              />
+              {/* Always visible: touch screens have no hover */}
+              <span className="absolute bottom-3 right-3 h-12 px-4 rounded-full bg-black/65 flex items-center gap-2 text-white text-sm font-semibold">
+                <Maximize2 className="w-4 h-4" />
+                Ampliar foto
+              </span>
+            </button>
+
+            <button
+              onClick={() => {
+                setActiveSedeId(null);
+                setSidebarOpen(true);
+              }}
+              className="absolute top-3 right-3 w-12 h-12 rounded-full bg-black/65 text-white flex items-center justify-center cursor-pointer transition-transform active:scale-95"
+              title="Cerrar detalles de sede"
+            >
+              <X className="w-6 h-6" />
+            </button>
+          </div>
+
+          {/* Header */}
+          <div className="flex items-center gap-4 px-1 py-4">
+            <div
+              className="w-14 h-14 shrink-0 rounded-full flex items-center justify-center"
+              style={{ backgroundColor: 'var(--ui-accent)', color: 'var(--ui-on-accent)' }}
+            >
+              <Landmark className="w-7 h-7" />
             </div>
-
-            <h3 className="font-serif text-4xl mb-2 drop-shadow-md" style={{ color: 'var(--ui-title)' }}>
-              {sede.name}
-            </h3>
-
-            <div className="flex items-center gap-2 mb-6">
-              <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: 'var(--ui-accent)' }} />
-              <h4 className="font-mono text-sm tracking-widest uppercase" style={{ color: 'var(--ui-subtitle)' }}>
+            <div className="min-w-0">
+              <h3 className="font-serif text-2xl font-bold leading-tight">{sede.name}</h3>
+              <p
+                className="mt-1.5 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold"
+                style={{ backgroundColor: 'var(--ui-card-fill)' }}
+              >
+                <MapPin className="w-3.5 h-3.5" style={{ color: 'var(--ui-card-accent)' }} />
                 {sede.subregion}
-              </h4>
-            </div>
-
-            {sede.image && (
-              <div
-                onClick={() => setIsExpanded(true)}
-                className="mb-6 rounded-2xl overflow-hidden border shadow-lg relative h-44 bg-slate-900/10 cursor-pointer transition-all duration-300 active:scale-[0.99]"
-                style={{
-                  borderColor: 'var(--ui-photo-border)',
-                }}
-                title="Toca para ampliar la fotografía"
-              >
-                <img
-                  src={sede.image}
-                  alt={sede.name}
-                  className="w-full h-full object-cover"
-                  onError={(e) => {
-                    (e.currentTarget as HTMLElement).style.display = 'none';
-                  }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60" />
-
-                {/* Always visible: touch screens have no hover */}
-                <div className="absolute bottom-2 right-2 pointer-events-none">
-                  <div className="px-3.5 py-2 rounded-full bg-black/60 border border-white/40 flex items-center gap-2 text-white text-xs font-mono shadow-2xl">
-                    <Maximize2 className="w-4 h-4" />
-                    <span>Ampliar foto</span>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            <div className="space-y-6">
-              <div className="rounded-xl p-5" style={{ backgroundColor: 'var(--ui-box-bg)', border: '1px solid var(--ui-line)' }}>
-                <p className="font-mono text-caption uppercase tracking-widest mb-3 flex items-center gap-2" style={{ color: 'var(--ui-accent)' }}>
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                  Zonas Impactadas
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {sede.impacted.map(z => (
-                    <span
-                      key={z}
-                      className="px-2 py-1 rounded text-xs font-mono"
-                      style={{
-                        backgroundColor: 'var(--ui-fill-subtle)',
-                        border: '1px solid var(--ui-box-border)',
-                        color: 'var(--ui-chip-text)',
-                      }}
-                    >
-                      {z}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div
-                className="rounded-xl p-5 flex items-center justify-between"
-                style={{
-                  background: 'var(--ui-total-gradient)',
-                  border: '1px solid var(--ui-total-border)',
-                }}
-              >
-                <div>
-                  <p className="font-mono text-caption uppercase tracking-widest mb-1" style={{ color: 'var(--ui-accent-soft)' }}>Impacto Total</p>
-                  <p className="font-sans text-xs" style={{ color: 'var(--ui-text-muted)' }}>Estudiantes beneficiados</p>
-                </div>
-                <p className="font-serif text-5xl drop-shadow-lg" style={{ color: 'var(--ui-title)' }}>{sede.impact}</p>
-              </div>
+              </p>
             </div>
           </div>
-        </div>
+
+          <Row icon={Users}>
+            <p className="font-serif text-4xl font-bold leading-none">{sede.impact.toLocaleString('es-CO')}</p>
+            <p className="mt-1.5 text-sm" style={{ color: 'var(--ui-card-text-soft)' }}>
+              Estudiantes beneficiados
+            </p>
+          </Row>
+
+          <Row icon={MapPinned}>
+            <h4 className="text-base font-bold">Zonas impactadas</h4>
+            <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5">
+              {sede.impacted.map((zone) => (
+                <li key={zone} className="flex items-center gap-1.5 text-sm" style={{ color: 'var(--ui-card-text-soft)' }}>
+                  <Check className="w-4 h-4 shrink-0" style={{ color: 'var(--ui-card-accent)' }} />
+                  {zone}
+                </li>
+              ))}
+            </ul>
+          </Row>
+        </article>
       </div>
 
       <AnimatePresence>

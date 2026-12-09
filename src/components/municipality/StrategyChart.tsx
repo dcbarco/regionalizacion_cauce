@@ -29,10 +29,10 @@ export default function StrategyChart({ municipality }: { municipality: Municipa
   if (chartData.keys.length === 0) return null;
 
   return (
-    <div className="space-y-4">
-      <h3 className="font-mono text-caption uppercase opacity-50 tracking-widest" style={{ color: 'var(--ui-label-bright)' }}>Impacto por Estrategia</h3>
-      <div className="w-full glass rounded-xl p-4 flex flex-col justify-center">
-        <ResponsiveContainer width="100%" height={24}>
+    <div>
+      <h3 className="text-base font-bold">Impacto por estrategia</h3>
+      <div className="mt-3 w-full flex flex-col justify-center">
+        <ResponsiveContainer width="100%" height={20}>
           <BarChart data={chartData.data} layout="vertical" margin={{ top: 0, right: 0, left: 0, bottom: 0 }}>
             <XAxis type="number" hide />
             <YAxis dataKey="name" type="category" hide />
@@ -56,11 +56,11 @@ export default function StrategyChart({ municipality }: { municipality: Municipa
                 fill={STRATEGY_COLORS[index % STRATEGY_COLORS.length]}
                 radius={
                   chartData.keys.length === 1
-                    ? [4, 4, 4, 4]
+                    ? [10, 10, 10, 10]
                     : index === 0
-                      ? [4, 0, 0, 4]
+                      ? [10, 0, 0, 10]
                       : index === chartData.keys.length - 1
-                        ? [0, 4, 4, 0]
+                        ? [0, 10, 10, 0]
                         : [0, 0, 0, 0]
                 }
               />
@@ -69,14 +69,14 @@ export default function StrategyChart({ municipality }: { municipality: Municipa
         </ResponsiveContainer>
 
         {/* Custom legend */}
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
           {chartData.keys.map((key, i) => (
-            <div key={key} className="flex items-center gap-2 font-mono text-caption" style={{ color: 'var(--ui-legend-text)' }}>
+            <div key={key} className="flex items-center gap-2 text-sm" style={{ color: 'var(--ui-card-text-soft)' }}>
               <div
                 className="w-2.5 h-2.5 rounded-full"
                 style={{ backgroundColor: STRATEGY_COLORS[i % STRATEGY_COLORS.length] }}
               />
-              <span>{key}: {chartData.data[0]?.[key] ?? 0}</span>
+              <span>{key}: <b style={{ color: 'var(--ui-card-text)' }}>{chartData.data[0]?.[key] ?? 0}</b></span>
             </div>
           ))}
         </div>

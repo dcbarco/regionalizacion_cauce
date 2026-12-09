@@ -16,23 +16,29 @@
   --ui-brand-bright: #f97316;
   --ui-impact-dot: #fb923c;
 
+  /* Tarjetas translúcidas: van invertidas respecto al mapa para que contrasten.
+     En el tema oscuro son claras; en el claro, ahumadas (ver :root.light) */
+  --ui-card-bg: rgba(248,248,250,0.93);
+  --ui-card-border: rgba(255,255,255,0.7);
+  --ui-card-shadow: 0 20px 50px rgba(0,0,0,0.55);
+  --ui-card-line: rgba(0,0,0,0.12);
+  --ui-card-fill: rgba(0,0,0,0.07);
+  --ui-card-text: #1a1a2e;
+  --ui-card-text-soft: rgba(26,26,46,0.78);
+  --ui-card-accent: #0e7490; /* cian más oscuro: el brillante no se lee sobre claro */
+  /* Desenfoque del mapa tras la tarjeta. Apagado: cuesta mucho en 4K con gráfica
+     integrada. Para probarlo en el equipo real: blur(16px) */
+  --ui-card-filter: none;
+
   /* Tema oscuro */
   --ui-accent: #22d3ee;
   --ui-accent-soft: #67e8f9;
   --ui-title: #fff;
-  --ui-subtitle: #cffafe;
   --ui-text-muted: #9ca3af;
   --ui-text-faint: #9ca3af;
   --ui-text-faint-alt: #6b7280;
-  --ui-label: #9ca3af;
-  --ui-label-bright: #fff;
-  --ui-chip-text: #e5e7eb;
-  --ui-legend-text: #d1d5db;
-  --ui-secondary: #a78bfa;
   --ui-on-accent: #000000;
-  --ui-on-accent-track: rgba(0,0,0,0.2);
   --ui-accent-wash: rgba(34,211,238,0.1);
-  --ui-fill-subtle: rgba(255,255,255,0.05);
   --ui-line: rgba(255,255,255,0.1);
   --ui-line-medium: rgba(255,255,255,0.15);
   --ui-line-strong: rgba(255,255,255,0.2);
@@ -48,25 +54,9 @@
   --ui-impact-dot-border: #fff;
   --ui-impact-label-bg: rgba(0,0,0,0.8);
   --ui-impact-label-border: rgba(255,123,0,0.5);
-  --ui-glow-primary: rgba(34,211,238,0.2);
-  --ui-glow-secondary: rgba(168,85,247,0.2);
-  --ui-badge-bg: rgba(0,229,255,0.2);
-  --ui-badge-border: rgba(0,229,255,0.5);
-  --ui-photo-border: rgba(255, 255, 255, 0.15);
-  --ui-box-bg: rgba(0,0,0,0.4);
-  --ui-box-border: rgba(255,255,255,0.1);
-  --ui-total-gradient: linear-gradient(135deg, rgba(34,211,238,0.2) 0%, rgba(168,85,247,0.2) 100%);
-  --ui-total-border: rgba(0,229,255,0.3);
   --ui-lightbox-bg: rgba(15,23,42,0.9);
   --ui-lightbox-border: rgba(255,255,255,0.2);
   --ui-lightbox-button-bg: rgba(30,41,59,0.9);
-  --ui-popup-bg: rgba(20, 20, 25, 0.5);
-  --ui-popup-border: rgba(255, 255, 255, 0.15);
-  --ui-popup-line: rgba(255,255,255,0.08);
-  --ui-popup-button-bg: rgba(30, 41, 59, 0.8);
-  --ui-popup-button-border: rgba(255, 255, 255, 0.1);
-  --ui-popup-row-bg: rgba(30, 41, 59, 0.4);
-  --ui-popup-row-border: rgba(255, 255, 255, 0.1);
   --ui-tooltip-bg: #0f1115;
   --ui-tooltip-border: rgba(255,255,255,0.1);
   --ui-tooltip-item: #00E5FF;
@@ -90,21 +80,21 @@
 
 :root.light {
   --ui-accent: #ea580c;
+  --ui-card-bg: rgba(28,26,30,0.9);
+  --ui-card-border: rgba(255,255,255,0.12);
+  --ui-card-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  --ui-card-line: rgba(255,255,255,0.12);
+  --ui-card-fill: rgba(255,255,255,0.1);
+  --ui-card-text: #fff;
+  --ui-card-text-soft: rgba(255,255,255,0.78);
+  --ui-card-accent: var(--ui-brand-bright);
   --ui-accent-soft: #ea580c;
   --ui-title: #1a1a2e;
-  --ui-subtitle: #c2410c;
   --ui-text-muted: #6b7280;
   --ui-text-faint: #8888aa;
   --ui-text-faint-alt: #8888aa;
-  --ui-label: #4a4a6a;
-  --ui-label-bright: #4a4a6a;
-  --ui-chip-text: #374151;
-  --ui-legend-text: #374151;
-  --ui-secondary: #7c3aed;
   --ui-on-accent: #ffffff;
-  --ui-on-accent-track: rgba(255,255,255,0.3);
   --ui-accent-wash: rgba(234,88,12,0.08);
-  --ui-fill-subtle: rgba(0,0,0,0.04);
   --ui-line: rgba(0,0,0,0.06);
   --ui-line-medium: rgba(0,0,0,0.1);
   --ui-line-strong: rgba(0,0,0,0.1);
@@ -120,25 +110,9 @@
   --ui-impact-dot-border: #ea580c;
   --ui-impact-label-bg: rgba(255,255,255,0.9);
   --ui-impact-label-border: rgba(234,88,12,0.4);
-  --ui-glow-primary: rgba(234,88,12,0.1);
-  --ui-glow-secondary: rgba(139,92,246,0.1);
-  --ui-badge-bg: rgba(234,88,12,0.1);
-  --ui-badge-border: rgba(234,88,12,0.3);
-  --ui-photo-border: rgba(0, 0, 0, 0.08);
-  --ui-box-bg: rgba(0,0,0,0.03);
-  --ui-box-border: rgba(0,0,0,0.08);
-  --ui-total-gradient: linear-gradient(135deg, rgba(234,88,12,0.1) 0%, rgba(139,92,246,0.1) 100%);
-  --ui-total-border: rgba(234,88,12,0.2);
   --ui-lightbox-bg: rgba(255,255,255,0.9);
   --ui-lightbox-border: rgba(255,255,255,0.4);
   --ui-lightbox-button-bg: rgba(255,255,255,0.9);
-  --ui-popup-bg: rgba(255, 255, 255, 0.35);
-  --ui-popup-border: rgba(255, 255, 255, 0.5);
-  --ui-popup-line: rgba(0,0,0,0.06);
-  --ui-popup-button-bg: rgba(255, 255, 255, 0.8);
-  --ui-popup-button-border: rgba(255, 255, 255, 0.9);
-  --ui-popup-row-bg: rgba(255, 255, 255, 0.35);
-  --ui-popup-row-border: rgba(255, 255, 255, 0.5);
   --ui-tooltip-bg: #fff;
   --ui-tooltip-border: rgba(0,0,0,0.1);
   --ui-tooltip-item: #ea580c;

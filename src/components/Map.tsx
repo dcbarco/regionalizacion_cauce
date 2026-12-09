@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import MapGL, { MapRef, Source, Layer } from 'react-map-gl/maplibre';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useAppStore } from '../store/appStore';
@@ -10,6 +10,7 @@ import {
 } from './map/mapConfig';
 import { useMapCamera } from './map/useMapCamera';
 import { useWaterLayers } from './map/useWaterLayers';
+import { useMapLabels } from './map/useMapLabels';
 import SedeMarker from './map/SedeMarker';
 import SedeDetailPanel from './map/SedeDetailPanel';
 import MapControls from './map/MapControls';
@@ -27,12 +28,14 @@ export default function AppMap() {
   } = useAppStore();
 
   const mapRef = useRef<MapRef>(null);
+  const [isMapReady, setIsMapReady] = useState(false);
   const isLocal = !!activeMunicipality;
   const isLight = theme === 'light';
 
-  // Order matters: the camera effects must be registered before the water effects
-  const { isRotating, stopRotation, flyToGlobal } = useMapCamera(mapRef);
-  const water = useWaterLayers(mapRef, isRotating, { isLocal, isLight });
+  // Order matters: the camera effects must be registered before the map style effects
+  const { stopRotation, flyToGlobal } = useMapCamera(mapRef);
+  const water = useWaterLayers(mapRef, { isMapReady, isLocal, isLight });
+  const labels = useMapLabels(mapRef, { isMapReady, isLocal });
 
   const satellitePaint = useMemo(() => ({
     'raster-opacity': isLocal ? 1 : 0,
@@ -57,6 +60,7 @@ export default function AppMap() {
         ref={mapRef}
         initialViewState={initialViewState}
         mapStyle={mapStyle}
+        onLoad={() => setIsMapReady(true)}
         onTouchStart={stopRotation}
         onMouseDown={stopRotation}
         terrain={{ source: 'terrain-source', exaggeration: 1.5 }}
@@ -117,9 +121,10 @@ export default function AppMap() {
 
         {!isLocal && !isVideoModalOpen && (
           <MapControls
-            isLight={isLight}
-            waterLevel={water.sliderValue}
-            onWaterLevelChange={water.setManualLevel}
+            isWaterOn={water.isHighlighted}
+            onToggleWater={water.toggle}
+            areLabelsOn={labels.showLabels}
+            onToggleLabels={labels.toggle}
             onOpenVideos={() => setVideoModalOpen(true)}
           />
         )}

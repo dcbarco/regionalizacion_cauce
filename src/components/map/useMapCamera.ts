@@ -179,5 +179,5 @@ export function useMapCamera(mapRef: RefObject<MapRef | null>) {
     prevActiveMunicipalityRef.current = activeMunicipality;
   }, [isSidebarOpen, activeSedeId, activeMunicipality, flyToSelection, getPadding]);
 
-  return { isRotating, stopRotation, flyToGlobal };
+  return { stopRotation, flyToGlobal };
 }

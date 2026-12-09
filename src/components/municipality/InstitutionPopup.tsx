@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Info, X } from 'lucide-react';
+import { GraduationCap, School, X } from 'lucide-react';
 import type { Institution } from '../../lib/dataParser';
 
 /** Draggable card with the programs of one institution. */
@@ -12,79 +12,65 @@ export default function InstitutionPopup({ institution, onClose }: { institution
       animate={{ opacity: 1, scale: 1, y: "-50%", x: "-50%" }}
       exit={{ opacity: 0, scale: 0.9, y: "-50%", x: "-50%" }}
       transition={{ type: "spring", damping: 25, stiffness: 300 }}
-      className="fixed top-1/2 left-[calc(50%-var(--mpio-panel-width)/2)] z-50 w-(--popup-width) p-6 rounded-3xl flex flex-col pointer-events-auto backdrop-blur-2xl border"
-      style={{
-        backgroundColor: 'var(--ui-popup-bg)',   // Frosted dark glass in dark mode
-        borderColor: 'var(--ui-popup-border)',
-        boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.15)',
-      }}
+      className="card-smoke fixed top-1/2 left-[calc(50%-var(--mpio-panel-width)/2)] z-50 w-(--popup-width) p-5 rounded-3xl flex flex-col pointer-events-auto"
     >
-      <div className="flex items-start gap-3 mb-4 relative pb-4" style={{ borderBottom: '1px solid var(--ui-popup-line)' }}>
+      {/* Header */}
+      <div className="flex items-center gap-4 pb-4">
         <div
-          className="p-3.5 rounded-2xl shrink-0 flex items-center justify-center border"
-          style={{
-            backgroundColor: '#ffffff',
-            borderColor: 'rgba(255, 255, 255, 0.9)',
-            boxShadow: '0 2px 10px rgba(0, 0, 0, 0.08)',
-          }}
+          className="w-14 h-14 shrink-0 rounded-full flex items-center justify-center"
+          style={{ backgroundColor: 'var(--ui-accent)', color: 'var(--ui-on-accent)' }}
         >
-          <Info className="w-6 h-6" style={{ color: 'var(--ui-brand)' }} />
+          <School className="w-7 h-7" />
         </div>
-        <div className="pr-12">
-          <h4
-            className="font-sans font-bold text-xl leading-tight text-slate-800 dark:text-white"
+        <div className="flex-1 min-w-0">
+          <h4 className="font-serif text-xl font-bold leading-tight">{institution.name}</h4>
+          <p
+            className="mt-1.5 inline-flex rounded-full px-3 py-1 text-sm font-semibold"
+            style={{ backgroundColor: 'var(--ui-card-fill)' }}
           >
-            {institution.name}
-          </h4>
-          <p className="font-sans text-label font-semibold mt-0.5 tracking-wider uppercase text-slate-600 dark:text-white">
-            {institution.zona}
+            Zona {institution.zona.toLowerCase()}
           </p>
         </div>
-        <button 
+        <button
           onClick={onClose}
-          className="absolute top-0 right-0 p-2 rounded-full border flex items-center justify-center shadow-lg transition-all duration-300 active:scale-90"
-          style={{
-            color: 'var(--ui-brand)',
-            backgroundColor: 'var(--ui-popup-button-bg)',
-            borderColor: 'var(--ui-popup-button-border)',
-            boxShadow: '0 4px 14px rgba(234, 88, 12, 0.3)',
-          }}
+          className="w-12 h-12 shrink-0 self-start rounded-full flex items-center justify-center cursor-pointer transition-transform active:scale-95"
+          style={{ backgroundColor: 'var(--ui-card-fill)' }}
           title="Cerrar detalle"
         >
-          <X className="w-4 h-4" strokeWidth={2.5} />
+          <X className="w-6 h-6" />
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto max-h-[50vh] space-y-3 pr-2 custom-scrollbar">
-        <h5
-          className="font-sans text-label font-bold uppercase tracking-wider mb-2 text-orange-600 dark:text-orange-400"
-        >
-          Programas Ofertados ({institution.programas.length})
-        </h5>
-        {institution.programas.map((p, idx) => (
-          <div
-            key={idx}
-            className="flex items-center justify-between p-4 rounded-2xl border transition-all"
-            style={{
-              backgroundColor: 'var(--ui-popup-row-bg)',
-              borderColor: 'var(--ui-popup-row-border)',
-            }}
-          >
-            <div className="flex flex-col gap-1 flex-1 pr-4">
-              <span className="font-sans font-bold text-label tracking-wider uppercase text-slate-800 dark:text-slate-200">{p.estrategia}</span>
-              <span className="text-xs leading-relaxed font-sans text-slate-600 dark:text-white">{p.programa}</span>
-            </div>
-            <span
-              className="font-mono text-sm font-bold px-3 py-1.5 rounded-xl text-white flex items-center justify-center shrink-0"
-              style={{
-                backgroundColor: 'var(--ui-brand-bright)',
-                boxShadow: '0 4px 12px rgba(249, 115, 22, 0.4)',
-              }}
-            >
-              {p.total}
-            </span>
-          </div>
-        ))}
+      {/* Programs */}
+      <div className="flex gap-4 pt-4 border-t" style={{ borderColor: 'var(--ui-card-line)' }}>
+        <div className="w-14 shrink-0 flex justify-center pt-0.5">
+          <GraduationCap className="w-6 h-6" style={{ color: 'var(--ui-card-text-soft)' }} />
+        </div>
+        <div className="flex-1 min-w-0">
+          <h5 className="text-base font-bold">Programas ofertados ({institution.programas.length})</h5>
+          <ul className="mt-2 max-h-[45vh] overflow-y-auto touch-pan-y pr-1 custom-scrollbar">
+            {institution.programas.map((p, idx) => (
+              <li
+                key={idx}
+                className="flex items-center justify-between gap-3 py-3 border-b last:border-b-0"
+                style={{ borderColor: 'var(--ui-card-line)' }}
+              >
+                <div className="min-w-0">
+                  <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--ui-card-accent)' }}>
+                    {p.estrategia}
+                  </p>
+                  <p className="mt-0.5 text-sm leading-snug" style={{ color: 'var(--ui-card-text-soft)' }}>{p.programa}</p>
+                </div>
+                <span
+                  className="shrink-0 min-w-12 px-2.5 py-1 rounded-full text-sm font-bold text-center text-white"
+                  style={{ backgroundColor: 'var(--ui-brand)' }}
+                >
+                  {p.total}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </motion.div>
   );
