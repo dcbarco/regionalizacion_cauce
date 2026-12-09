@@ -99,14 +99,18 @@ export default function SedeMarker({ sede, isActive, isFaded, onToggle }: SedeMa
                 className="relative flex flex-col items-center animate-in fade-in zoom-in duration-500"
                 style={{ animationDelay: `${i * 50}ms`, animationFillMode: 'both' }}
               >
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-orange-500/20 rounded-full blur-[40px] pointer-events-none" />
+                {/* Heat halo: a radial gradient, much cheaper than a CSS blur on the integrated GPU */}
+                <div
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 rounded-full pointer-events-none"
+                  style={{ background: 'var(--ui-impact-halo)' }}
+                />
                 {!isSedeLocation && (
                   <div
-                    className="w-4 h-4 rounded-full animate-pulse border"
+                    className="relative w-5 h-5 rounded-full animate-pulse border-[3px]"
                     style={{
                       backgroundColor: 'var(--ui-impact-dot)',
                       borderColor: 'var(--ui-impact-dot-border)',
-                      boxShadow: '0 0 25px 8px rgba(255,123,0,0.8)',
+                      boxShadow: 'var(--ui-impact-dot-shadow)',
                     }}
                   />
                 )}

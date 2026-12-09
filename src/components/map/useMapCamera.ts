@@ -4,7 +4,7 @@ import type { FlyToOptions, LngLatBoundsLike } from 'maplibre-gl';
 import { useAppStore } from '../../store/appStore';
 import { SEDES_DATA } from '../../data/sedesData';
 import { getMpioCameraConfig } from '../../data/coordinates';
-import { getSidebarWidthPx } from '../../theme/layout';
+import { getSedePanelSpacePx, getSidebarWidthPx } from '../../theme/layout';
 import { CALDAS_CENTER, GLOBAL_ZOOM, GLOBAL_PITCH, GLOBAL_BEARING } from './mapConfig';
 
 /** Flights, municipality rotation and menu padding. */
@@ -17,12 +17,20 @@ export function useMapCamera(mapRef: RefObject<MapRef | null>) {
   // Read through a ref so that opening or closing the menu does not re-run camera flights
   const isSidebarOpenRef = useRef(isSidebarOpen);
   isSidebarOpenRef.current = isSidebarOpen;
+  // The sede panel covers the right of the screen (it is hidden in the municipality view)
+  const isSedePanelOpenRef = useRef(false);
+  isSedePanelOpenRef.current = !!activeSedeId && !activeMunicipality;
   const isFlying = useRef(false);
   const pendingRotation = useRef<(() => void) | null>(null);
   const pendingBounds = useRef<(() => void) | null>(null);
 
   const getPadding = useCallback(
-    () => ({ left: isSidebarOpenRef.current ? getSidebarWidthPx() : 0, right: 0, top: 0, bottom: 0 }),
+    () => ({
+      left: isSidebarOpenRef.current ? getSidebarWidthPx() : 0,
+      right: isSedePanelOpenRef.current ? getSedePanelSpacePx() : 0,
+      top: 0,
+      bottom: 0,
+    }),
     [],
   );
 
