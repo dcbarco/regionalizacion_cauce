@@ -81,6 +81,12 @@
     box-shadow: var(--ui-card-shadow);
     backdrop-filter: var(--ui-card-filter);
   }
+  /* Fades the bottom edge of a scrolling list, to hint that there is more below.
+     A mask, not an overlay, so it works over the translucent glass. */
+  .fade-bottom {
+    -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 4rem), transparent);
+    mask-image: linear-gradient(to bottom, black calc(100% - 4rem), transparent);
+  }
   .neon-text {
     color: var(--accent);
     text-shadow: var(--neon-text-shadow);

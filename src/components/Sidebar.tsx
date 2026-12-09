@@ -90,7 +90,7 @@ export default function Sidebar() {
 
             {/* Municipalities list. It rolls like a reel while idle (useReelScroll), so it is
                 rendered twice: the second copy follows the first and closes the loop. */}
-            <div ref={listRef} className="relative flex-1 overflow-y-auto overflow-x-hidden p-2.5 space-y-1 touch-pan-y pointer-events-auto">
+            <div ref={listRef} className="fade-bottom relative flex-1 overflow-y-auto overflow-x-hidden p-2.5 pb-16 space-y-1 touch-pan-y pointer-events-auto">
               <div className="space-y-1">{renderItems('a')}</div>
               <div ref={secondCopyRef} className="space-y-1" aria-hidden="true">{renderItems('b')}</div>
             </div>
