@@ -45,11 +45,14 @@
   --ui-separator-dot: rgba(255,255,255,0.3);
   --ui-chevron: rgba(255,255,255,0.2);
   --ui-map-backdrop: #000;
-  --ui-marker-bg: rgba(34,211,238,0.2);
-  --ui-marker-bg-active: rgba(34,211,238,0.4);
-  --ui-marker-border: rgba(34,211,238,0.5);
-  --ui-marker-glow: 0 0 15px rgba(0,229,255,0.4);
-  --ui-marker-glow-active: 0 0 30px rgba(0,229,255,0.8);
+  /* Marcadores de sede: degradado desde el blanco y aro blanco, para que resalten
+     sobre el volumen de Caldas y fuera de él */
+  --ui-marker-bg: linear-gradient(160deg, #ffffff 0%, #cffafe 50%, #22d3ee 100%);
+  --ui-marker-bg-active: linear-gradient(160deg, #ecfeff 0%, #22d3ee 55%, #0891b2 100%);
+  --ui-marker-border: #ffffff;
+  --ui-marker-glow: 0 0 15px rgba(0,229,255,0.45), 0 4px 10px rgba(0,0,0,0.4);
+  --ui-marker-glow-active: 0 0 30px rgba(0,229,255,0.8), 0 4px 10px rgba(0,0,0,0.4);
+  --ui-marker-icon: #0e7490;
   --ui-marker-icon-active: #fff;
   --ui-impact-dot-border: #fff;
   --ui-impact-label-bg: rgba(0,0,0,0.8);
@@ -101,12 +104,13 @@
   --ui-separator-dot: rgba(0,0,0,0.15);
   --ui-chevron: rgba(0,0,0,0.15);
   --ui-map-backdrop: #e8eef5;
-  --ui-marker-bg: rgba(234,88,12,0.15);
-  --ui-marker-bg-active: rgba(234,88,12,0.3);
-  --ui-marker-border: rgba(234,88,12,0.4);
-  --ui-marker-glow: 0 0 10px rgba(234,88,12,0.3);
-  --ui-marker-glow-active: 0 0 20px rgba(234,88,12,0.5);
-  --ui-marker-icon-active: #c2410c;
+  --ui-marker-bg: linear-gradient(160deg, #ffffff 0%, #ffedd5 50%, #fb923c 100%);
+  --ui-marker-bg-active: linear-gradient(160deg, #fff7ed 0%, #fb923c 55%, #ea580c 100%);
+  --ui-marker-border: #ffffff;
+  --ui-marker-glow: 0 4px 12px rgba(0,0,0,0.25);
+  --ui-marker-glow-active: 0 0 20px rgba(234,88,12,0.55), 0 4px 12px rgba(0,0,0,0.3);
+  --ui-marker-icon: #ea580c;
+  --ui-marker-icon-active: #fff;
   --ui-impact-dot-border: #ea580c;
   --ui-impact-label-bg: rgba(255,255,255,0.9);
   --ui-impact-label-border: rgba(234,88,12,0.4);

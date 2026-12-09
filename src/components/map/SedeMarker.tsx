@@ -60,20 +60,14 @@ export default function SedeMarker({ sede, isActive, isFaded, onToggle }: SedeMa
           )}
 
           <div
-            className="p-2 rounded-full border backdrop-blur-md transition-all"
+            className="p-2 rounded-full border-2 transition-all"
             style={{
-              backgroundColor: isActive
-                ? 'var(--ui-marker-bg-active)'
-                : 'var(--ui-marker-bg)',
-              borderColor: isActive
-                ? 'var(--ui-accent-soft)'
-                : 'var(--ui-marker-border)',
-              boxShadow: isActive
-                ? 'var(--ui-marker-glow-active)'
-                : 'var(--ui-marker-glow)',
+              background: isActive ? 'var(--ui-marker-bg-active)' : 'var(--ui-marker-bg)',
+              borderColor: 'var(--ui-marker-border)',
+              boxShadow: isActive ? 'var(--ui-marker-glow-active)' : 'var(--ui-marker-glow)',
             }}
           >
-            <Landmark className="w-6 h-6" style={{ color: isActive ? 'var(--ui-marker-icon-active)' : 'var(--ui-accent-soft)' }} />
+            <Landmark className="w-6 h-6" style={{ color: isActive ? 'var(--ui-marker-icon-active)' : 'var(--ui-marker-icon)' }} />
           </div>
 
           {!isActive && (
