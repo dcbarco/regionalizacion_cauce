@@ -86,7 +86,8 @@ function AppContent() {
       <VideoModal />
 
       {/* Theme toggle: always in the top-right corner; the right-hand panels start below it */}
-      <div className="absolute top-6 right-6 z-30">
+      {/* right-8: the same right edge as the sede and municipality panels */}
+      <div className="absolute top-6 right-8 z-30">
         <ThemeToggle />
       </div>
     </div>

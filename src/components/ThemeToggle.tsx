@@ -9,12 +9,9 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="relative flex items-center w-18 h-9 rounded-full p-1 transition-all duration-500 cursor-pointer group active:scale-95"
-      style={{
-        background: 'var(--ui-toggle-track)',
-        border: '1px solid var(--ui-line-medium)',
-        boxShadow: 'var(--ui-toggle-track-shadow)',
-      }}
+      // Same smoked/clear surface as the cards, so it belongs to the same family
+      className="card-smoke relative flex items-center w-18 h-9 rounded-full p-1 transition-all duration-500 cursor-pointer group active:scale-95"
+      style={{ boxShadow: 'var(--ui-toggle-track-shadow)' }}
       title={isLight ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'}
       aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
     >
@@ -22,17 +19,11 @@ export default function ThemeToggle() {
       <div className="absolute inset-0 flex items-center justify-between px-2.5 pointer-events-none">
         <Sun
           className="w-4 h-4 transition-all duration-500"
-          style={{
-            color: 'var(--ui-toggle-sun)',
-            opacity: isLight ? 0.4 : 0.2,
-          }}
+          style={{ color: 'var(--ui-card-text-soft)', opacity: isLight ? 0 : 0.7 }}
         />
         <Moon
           className="w-4 h-4 transition-all duration-500"
-          style={{
-            color: 'var(--ui-toggle-moon)',
-            opacity: isLight ? 0.2 : 0.4,
-          }}
+          style={{ color: 'var(--ui-card-text-soft)', opacity: isLight ? 0.7 : 0 }}
         />
       </div>
 
