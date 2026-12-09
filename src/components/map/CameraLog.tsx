@@ -42,8 +42,14 @@ export default function CameraLog() {
 
   return (
     <div className="card-smoke absolute top-6 left-1/2 -translate-x-1/2 z-[120] rounded-2xl pl-4 pr-2 py-2 flex items-center gap-3 font-mono text-sm pointer-events-auto">
-      <span>
-        <b style={{ color: 'var(--ui-card-accent)' }}>Cámara</b> {text}
+      <span className="flex flex-col">
+        <span>
+          <b style={{ color: 'var(--ui-card-accent)' }}>Cámara</b> {text}
+        </span>
+        {/* Camera mode turns the inactivity reset off: say so, or it looks broken */}
+        <span className="font-sans text-xs" style={{ color: 'var(--ui-card-text-soft)' }}>
+          Reinicio por inactividad apagado. Quita ?camara de la dirección para activarlo.
+        </span>
       </span>
       <button
         onClick={() => {

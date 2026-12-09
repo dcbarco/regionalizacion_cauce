@@ -12,6 +12,9 @@ import VideoModal from './components/VideoModal';
 import ThemeToggle from './components/ThemeToggle';
 import { IS_CAMERA_MODE } from './lib/cameraMode';
 
+/** With no touch for this long, the app goes back to the default view. */
+const INACTIVITY_RESET_MS = 30_000;
+
 function AppContent() {
   const {
     setActiveMunicipality,
@@ -47,7 +50,7 @@ function AppContent() {
       timeoutId = setTimeout(() => {
         if (isVideoPlaying()) resetTimer();
         else resetApp();
-      }, 20000); // 20 seconds of inactivity
+      }, INACTIVITY_RESET_MS);
     };
 
     // Initialize timer
