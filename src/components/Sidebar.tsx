@@ -1,14 +1,36 @@
+import { useRef } from 'react';
 import { useAppStore } from '../store/appStore';
 import { ChevronLeft, Menu } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '../lib/utils';
 import SedeGrid from './sidebar/SedeGrid';
 import MunicipalityItem from './sidebar/MunicipalityItem';
+import { useReelScroll } from './sidebar/useReelScroll';
 
 export default function Sidebar() {
   const { data, activeMunicipality, setActiveMunicipality, setActiveSedeId, isSidebarOpen, setSidebarOpen } = useAppStore();
 
   const mpios = data.municipalities;
+  const listRef = useRef<HTMLDivElement>(null);
+  const secondCopyRef = useRef<HTMLDivElement>(null);
+  useReelScroll(listRef, secondCopyRef, isSidebarOpen);
+
+  const renderItems = (copy: string) => mpios.map((m) => {
+    const isActive = activeMunicipality?.name === m.name;
+    return (
+      <MunicipalityItem
+        key={`${copy}-${m.name}`}
+        municipality={m}
+        isActive={isActive}
+        onSelect={() => {
+          if (isActive) window.dispatchEvent(new CustomEvent('app:refocus'));
+          setActiveMunicipality(m);
+          setActiveSedeId(null);
+          setSidebarOpen(false);
+        }}
+      />
+    );
+  });
 
   return (
     <>
@@ -66,26 +88,11 @@ export default function Sidebar() {
               </p>
             </div>
 
-            {/* Scrollable Municipalities List */}
-            <div className="flex-1 overflow-y-auto overflow-x-hidden p-2.5 space-y-1 touch-pan-y scroll-smooth pointer-events-auto">
-              <AnimatePresence>
-                {mpios.map((m) => {
-                  const isActive = activeMunicipality?.name === m.name;
-                  return (
-                    <MunicipalityItem
-                      key={m.name}
-                      municipality={m}
-                      isActive={isActive}
-                      onSelect={() => {
-                        if (isActive) window.dispatchEvent(new CustomEvent('app:refocus'));
-                        setActiveMunicipality(m);
-                        setActiveSedeId(null);
-                        setSidebarOpen(false);
-                      }}
-                    />
-                  );
-                })}
-              </AnimatePresence>
+            {/* Municipalities list. It rolls like a reel while idle (useReelScroll), so it is
+                rendered twice: the second copy follows the first and closes the loop. */}
+            <div ref={listRef} className="relative flex-1 overflow-y-auto overflow-x-hidden p-2.5 space-y-1 touch-pan-y pointer-events-auto">
+              <div className="space-y-1">{renderItems('a')}</div>
+              <div ref={secondCopyRef} className="space-y-1" aria-hidden="true">{renderItems('b')}</div>
             </div>
           </motion.div>
         )}
